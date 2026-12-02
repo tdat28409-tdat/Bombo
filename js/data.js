@@ -1,0 +1,509 @@
+/* ==========================================================================
+   DATA: DI SẢN VĂN HÓA DÂN TỘC X'TIÊNG TẠI SÓC BOM BO (THÀNH PHỐ ĐỒNG NAI)
+   Chủ đề: Giã gạo chày tay · Rượu cần · Cồng chiêng (Phi thương mại)
+   100% ảnh tư liệu thực tế + minh họa di sản Sóc Bom Bo
+   ========================================================================== */
+
+window.BOMBO_DATA = {
+  heritages: {
+    'gia-gao': {
+      id: 'gia-gao',
+      name: 'Giã Gạo Chày Tay',
+      upperTitle: 'GIÃ GẠO CHÀY TAY',
+      badge: 'Di sản lao động & lịch sử',
+      subtitle: 'Nhịp chày "cắc cùm cum" vang vọng từ đại ngàn đến trang sử vàng 1965',
+      shortDesc:
+        'Kỹ thuật giã lúa nếp rẫy bằng cối gỗ nguyên khối và chày tay của đồng bào X\'tiêng — biểu tượng bất diệt của tinh thần đoàn kết và bản anh hùng ca "Tiếng chày trên Sóc Bom Bo".',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Hơn 100 năm & Dấu ấn 1965',
+      heroImage: 'public/images/gia-gao.jpg',
+      heroCaption: 'Không gian tái hiện hình ảnh đồng bào X\'tiêng giã gạo chày tay trước nhà dài tại Khu bảo tồn Sóc Bom Bo.',
+      specs: [
+        { value: 'Hơn 100 năm', label: 'Mạch nguồn truyền thống' },
+        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
+        { value: 'Gỗ rừng & Lúa rẫy', label: 'Chất liệu nguyên bản' },
+        { value: '2 – 4 người / cối', label: 'Nhịp phối hợp chày tay' }
+      ],
+      introQuote:
+        'Giã gạo ở Sóc Bom Bo không chỉ là công việc mưu sinh hàng ngày, mà là bản hòa tấu của cộng đồng — nơi từng nhịp chày lên xuống giữ lửa cho buôn làng và viết nên bản anh hùng ca bất tử.',
+      introParagraphs: [
+        'Từ bao đời nay, người X\'tiêng tại vùng đất Sóc Bom Bo (nay thuộc thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai — trước đây thuộc huyện Bù Đăng, tỉnh Bình Phước) canh tác lúa rẫy trên những triền đồi đất đỏ bazan. Để biến những hạt lúa rẫy vàng óng thành hạt gạo trắng thơm dẻo, mỗi gia đình đều sở hữu chiếc cối gỗ nguyên khối đẽo từ thân cây rừng cứng cùng những chiếc chày gỗ dài thon eo ở giữa để cầm chắc tay.',
+        'Điểm đặc sắc làm nên hồn cốt của giã gạo chày tay X\'tiêng chính là cách giã tập thể. Thay vì một người giã đơn lẻ, hai đến bốn người đứng quây quanh một chiếc cối, thay phiên thả chày theo tiết tấu nhịp nhàng. Nhịp chày chạm đáy cối kết hợp tiếng gỗ gõ nhẹ vào thành cối tạo nên âm hưởng "cắc cùm cum" vui tai, xua tan mệt nhọc giữa đêm rừng sâu.'
+      ],
+      soundLab: {
+        type: 'pestle',
+        title: 'Phòng Âm Thanh: Nhịp Chày Sóc Bom Bo',
+        desc: 'Chạm trực tiếp vào từng nhịp chày để gõ thử hoặc bấm nghe chuỗi tiết tấu "cắc — cùm — cum" truyền thống khi các cặp chày hòa nhịp quanh chiếc cối gỗ.'
+      },
+      dioramaHotspots: [
+        {
+          id: 'coi-go',
+          label: '1',
+          pos3d: { x: 0, y: 0.15, z: 0 },
+          title: 'Cối Gỗ Nguyên Khối (Tơ-pal)',
+          desc: 'Đẽo thủ công từ thân cây gỗ rừng già, lòng cối khoét sâu hình phễu cong để hạt lúa tự cuộn vào tâm sau mỗi nhịp giã, không bị bắn ra ngoài.'
+        },
+        {
+          id: 'chay-tay',
+          label: '2',
+          pos3d: { x: 0.38, y: 1.05, z: 0.12 },
+          title: 'Chày Tay Thon Eo (Nơ-rê)',
+          desc: 'Dài khoảng 1,4m – 1,6m, làm từ gỗ chắc nặng; phần giữa được vót thon vừa lòng bàn tay giúp người giã phối hợp tung bắt nhịp nhàng.'
+        },
+        {
+          id: 'duoc-lo-o',
+          label: '3',
+          pos3d: { x: -1.15, y: 0.95, z: -0.45 },
+          title: 'Ngọn Đuốc Lồ Ô',
+          desc: 'Thân tre lồ ô chẻ nhỏ bó thành đuốc soi sáng sân giã gạo ban đêm — hình ảnh biểu tượng gắn liền với những đêm giã gạo nuôi quân năm 1965.'
+        },
+        {
+          id: 'nia-say',
+          label: '4',
+          pos3d: { x: 1.15, y: -0.32, z: 0.65 },
+          title: 'Nia Đan Tre Sẩy Trấu',
+          desc: 'Sau khi giã dập vỏ trấu, gạo được đổ ra chiếc nia đan khít bằng mây tre để phụ nữ X\'tiêng sẩy nhẹ trong gió, giữ lại hạt gạo rẫy nguyên cám.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Nguồn gốc từ đời sống nương rẫy đại ngàn',
+          text: 'Gắn liền với tập quán làm rẫy của đồng bào X\'tiêng vùng Đông Nam Bộ. Tiếng chày giã gạo mỗi sáng sớm và chiều tà trở thành nhịp đồng hồ tự nhiên của cả sóc làng.'
+        },
+        {
+          era: 'Năm 1965 — Những đêm sáng đuốc trên Sóc Bom Bo',
+          text: 'Trong chiến dịch Phước Long – Đồng Xoài, đồng bào X\'tiêng Sóc Bom Bo đã huy động toàn bộ cối chày, đốt đuốc lồ ô giã gạo suốt ba ngày đêm liên tục nuôi bộ đội. Xúc động trước khung cảnh ấy, nhạc sĩ Xuân Hồng đã sáng tác ca khúc bất hủ "Tiếng chày trên Sóc Bom Bo".'
+        },
+        {
+          era: 'Xây dựng Khu bảo tồn Văn hóa Dân tộc S\'tiêng Sóc Bom Bo',
+          text: 'Không gian nhà dài, sân cối chày và hội thi giã gạo nuôi quân được phục dựng nguyên bản trong các dịp lễ hội "Vang mãi tiếng chày trên Sóc Bom Bo".'
+        },
+        {
+          era: 'Từ 2025 đến nay — Di sản sống tại Xã Bom Bo, Thành phố Đồng Nai',
+          text: 'Sau đợt sắp xếp đơn vị hành chính năm 2025 (hợp nhất xã Bình Minh và xã Bom Bo cũ, trực thuộc Thành phố Đồng Nai), Khu bảo tồn Sóc Bom Bo tiếp tục là "địa chỉ đỏ" đón đông đảo học sinh, du khách về nguồn và trải nghiệm trực tiếp tiếng chày xưa.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Chọn lúa rẫy và phơi đượm nắng',
+          desc: 'Lúa rẫy sau mùa gặt được bảo quản nguyên bông trên gác bếp hoặc kho lúa truyền thống. Trước khi giã, người X\'tiêng tuốt hạt và phơi qua nắng nhẹ để vỏ trấu giòn vừa đủ mà hạt gạo bên trong không bị gãy nát.',
+          note: 'Bí quyết: Lúa phơi vừa độ ẩm giúp hạt gạo sau giã giữ nguyên lớp cám dinh dưỡng và mùi thơm ngọt tự nhiên.',
+          image: 'public/images/lua-ray.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Chuẩn bị cối gỗ và lên nhịp chày đôi',
+          desc: 'Đổ lượng lúa vừa lưng lòng cối gỗ nguyên khối. Hai đến bốn người đứng đối diện nhau, người lĩnh xướng thả nhát chày đầu tiên định nhịp; các thành viên luân phiên tiếp chày đều đặn không ngắt quãng.',
+          note: 'Kỹ thuật phối hợp: Nhịp gõ chạm nhẹ thành cối xen giữa hai cú giã tạo nên tiếng "cắc" giòn tan đặc trưng.',
+          image: 'public/images/coi-chay-go.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Sẩy trấu bằng nia tre thủ công',
+          desc: 'Khi vỏ trấu đã bong đều, gạo và trấu được xúc ra chiếc nia tre bản rộng. Đôi tay khéo léo của phụ nữ X\'tiêng hất nhẹ theo chiều gió để vỏ trấu bay đi, để lộ lớp gạo lứt hồng hoặc gạo trắng sữa.',
+          note: 'Thủ công tinh tế: Chiếc nia đan bằng nan lồ ô vót mỏng có độ đàn hồi tự nhiên giúp tách sạch trấu và hạt lép.',
+          image: 'public/images/nia-say-gao.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Giã trắng lần hai và sẻ chia cùng buôn sóc',
+          desc: 'Gạo sau khi sẩy được đưa lại vào cối giã nhẹ tay lần cuối để bóng hạt, sau đó nấu cơm lam ống tre hoặc đồ xôi nếp rẫy dâng cúng thần linh trong lễ Mừng Lúa Mới và quây quần cùng cả sóc bên nhà dài.',
+          note: 'Ý nghĩa cộng đồng: Hạt gạo giã tay là sợi dây gắn kết gia đình, hàng xóm và lòng hiếu khách nồng hậu.',
+          image: 'public/images/nha-dai-bom-bo.jpg'
+        }
+      ]
+    },
+
+    'ruou-can': {
+      id: 'ruou-can',
+      name: 'Rượu Cần Bom Bo',
+      upperTitle: 'RƯỢU CẦN X\'TIÊNG',
+      badge: 'Di sản văn hóa phi vật thể quốc gia',
+      subtitle: 'Hương men lá rừng Đ\'rắp S\'lung ủ trọn tình người bên bếp lửa nhà dài',
+      shortDesc:
+        'Thức uống thiêng liêng của đồng bào X\'tiêng (gọi là Đ\'rắp S\'lung) được ủ tự nhiên từ gạo nếp rẫy, vỏ trấu và vỏ cây rừng Tôm cray năng trong ché đất nung cổ — đã được ghi danh Di sản văn hóa phi vật thể quốc gia.',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Di sản văn hóa phi vật thể quốc gia',
+      heroImage: 'public/images/ruou-can.jpg',
+      heroCaption: 'Hàng ché rượu cần truyền thống trưng bày bên vách nhà dài tại Khu bảo tồn Sóc Bom Bo.',
+      specs: [
+        { value: 'Di sản cấp Quốc gia', label: 'Danh hiệu công nhận' },
+        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
+        { value: 'Nếp rẫy & Vỏ Tôm cray năng', label: 'Nguyên liệu cốt lõi' },
+        { value: '30 ngày – nhiều năm', label: 'Thời gian ủ trong ché' }
+      ],
+      introQuote:
+        'Ché rượu cần mở ra là lòng người mở ra. Không có ly tách riêng biệt — tất cả cùng chung một ché rượu, cùng cúi đầu bên cần trúc như lời hẹn ước bình đẳng và gắn bó của cộng đồng X\'tiêng.',
+      introParagraphs: [
+        'Trong đời sống tinh thần của người X\'tiêng ở Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai), rượu cần — theo tiếng địa phương gọi là Đ\'rắp S\'lung hay Rơ nơm Đ\'rắp — là lễ vật không thể thiếu trong lễ Mừng Lúa Mới, lễ cưới hỏi, kết nghĩa anh em, mừng nhà dài mới hay đón khách quý phương xa. Nghề làm rượu cần của đồng bào S\'tiêng đã được Bộ Văn hóa, Thể thao và Du lịch ghi danh vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
+        'Điểm tạo nên hương vị độc đáo hòa quyện giữa vị đắng thanh, ngọt dịu và cay nồng tự nhiên nằm ở bí quyết làm bánh men lá rừng. Các nghệ nhân vào rừng sâu tìm hái vỏ cây rừng đặc trưng (tiêu biểu là vỏ cây Tôm cray năng) cùng các loại rễ, lá thảo mộc đem phơi khô, giã nhuyễn trộn bột gạo vo thành viên men gác bếp, rồi ủ cùng cơm nếp rẫy và trấu sạch trong chiếc ché gốm cổ.'
+      ],
+      soundLab: {
+        type: 'ritual',
+        title: 'Nghi Thức Thưởng Thức: Văn Hóa Mời Cần X\'tiêng',
+        desc: 'Khám phá bốn nghi thức ứng xử giàu tính nhân văn khi người X\'tiêng mở ché rượu cần đón khách quý quanh bếp lửa.'
+      },
+      dioramaHotspots: [
+        {
+          id: 'che-gom',
+          label: '1',
+          pos3d: { x: 0, y: 0.05, z: 0 },
+          title: 'Ché Gốm Cổ (Yàng)',
+          desc: 'Ché đất nung men nâu sẫm có gờ nổi hoa văn truyền thống. Ché càng lâu năm thành gốm càng giữ nhiệt ổn định, giúp rượu ủ dậy hương êm dịu.'
+        },
+        {
+          id: 'can-truc',
+          label: '2',
+          pos3d: { x: 0.72, y: 1.15, z: 0.2 },
+          title: 'Cần Hút Bằng Trúc Rừng',
+          desc: 'Thân trúc nhỏ dẻo, thông ruột cẩn thận, uốn cong mềm mại qua lửa. Đáy cần khoét rãnh nhỏ để lọc trấu và hút trọn nước rượu trong vàng.'
+        },
+        {
+          id: 'la-bit',
+          label: '3',
+          pos3d: { x: -0.1, y: 0.78, z: 0.15 },
+          title: 'Lớp Lá Rừng & Đan Tre Chặn Cái',
+          desc: 'Miệng ché được lót lá chuối rừng tươi và gài que tre đan hình chữ thập để giữ bã rượu chìm xuống khi châm nước suối tinh khiết.'
+        },
+        {
+          id: 'ca-dong',
+          label: '4',
+          pos3d: { x: -1.1, y: -0.35, z: 0.55 },
+          title: 'Sừng Trâu / Ống Tre Đong Nước (Cang)',
+          desc: 'Dùng để châm nước vào ché và định mức uống ("một cang") công bằng cho mỗi lượt khách trong không khí vui vầy, tôn trọng lẫn nhau.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Tri thức bản địa từ rừng sâu & truyền thuyết thần Lé Lon',
+          text: 'Theo truyền thuyết người X\'tiêng, nghề làm rượu cần do vị thần bảo hộ núi rừng truyền dạy. Đồng bào tích lũy bài men lá từ vỏ cây Tôm cray năng và nhiều loại rễ lá rừng quý, truyền miệng qua nhiều thế hệ.'
+        },
+        {
+          era: 'Chiếc ché cổ — Gia bảo của mỗi nhà dài X\'tiêng',
+          text: 'Những chiếc ché cổ quý giá được xem là vật linh thiêng lưu giữ uy tín và tài sản của gia tộc, đặt trang trọng dọc vách nhà dài tại Sóc Bom Bo.'
+        },
+        {
+          era: 'Ghi danh Di sản văn hóa phi vật thể quốc gia',
+          text: 'Nghề làm rượu cần truyền thống của đồng bào S\'tiêng được công nhận là Di sản văn hóa phi vật thể quốc gia, khẳng định giá trị lịch sử, văn hóa và tri thức dân gian độc đáo.'
+        },
+        {
+          era: 'Gìn giữ và truyền nghề tại Xã Bom Bo, Thành phố Đồng Nai',
+          text: 'Các lớp truyền dạy làm men lá, ủ rượu cần cho thế hệ trẻ tại xã Bom Bo (Thành phố Đồng Nai) đang được duy trì thường xuyên, giữ trọn hương vị nguyên bản trong đời sống đương đại.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Vào rừng tìm vỏ cây Tôm cray năng và lá làm men',
+          desc: 'Các nghệ nhân X\'tiêng vào rừng tìm hái vỏ cây Tôm cray năng cùng các loại rễ, lá thảo mộc bản địa. Nguyên liệu được rửa sạch bằng nước suối và phơi khô tự nhiên trước khi chế biến.',
+          note: 'Tri thức rừng xanh: Người làm men chỉ thu hái vừa đủ để cây rừng tiếp tục sinh trưởng bền vững.',
+          image: 'public/images/hai-la-men.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Giã mịn lá rừng trộn bột gạo nếp tạo viên men',
+          desc: 'Vỏ cây và thảo mộc khô được đưa vào cối gỗ giã thật mịn cùng gạo nếp ngâm, sau đó vo thành từng viên men tròn, ủ cho lên tơ trắng rồi hong khô trên gác bếp củi.',
+          note: 'Hồn cốt của rượu: Tỷ lệ phối lá rừng tinh tế của từng nghệ nhân tạo nên hậu vị đắng nhẹ – ngọt sâu không lẫn vào đâu.',
+          image: 'public/images/gia-men-la.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Trộn cơm nếp rẫy, trấu sạch và ủ kín trong ché cổ',
+          desc: 'Gạo nếp rẫy đồ chín để thật nguội, trộn đều với vỏ trấu sạch và bột men giã nhỏ rồi nén nhẹ vào ché gốm cổ. Miệng ché phủ kín lá chuối rừng, ủ tối thiểu 30 ngày; ủ càng lâu rượu càng sánh vàng và êm dịu.',
+          note: 'Dấu hiệu rượu chín: Khi mở lá bịt, hương thơm nồng ấm của nếp và thảo mộc lan tỏa khắp gian nhà dài.',
+          image: 'public/images/ruou-can.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Cắm cần trúc, châm nước suối và khai ché mời khách',
+          desc: 'Trước khi dùng, chủ nhà phủ lớp lá xanh mới, gài thanh tre chặn cái rồi cắm cần trúc xuyên xuống đáy ché. Nước suối trong được châm đầy miệng; già làng khấn tạ ơn Yàng rồi trao cần đầu tiên cho khách quý.',
+          note: 'Nét đẹp ứng xử: Cả cộng đồng uống chung một ché theo thứ tự bình đẳng, đầm ấm bên bếp lửa.',
+          image: 'public/images/nha-dai-bom-bo.jpg'
+        }
+      ]
+    },
+
+    'cong-chieng': {
+      id: 'cong-chieng',
+      name: 'Cồng Chiêng X\'tiêng',
+      upperTitle: 'CỒNG CHIÊNG BOM BO',
+      badge: 'Di sản âm nhạc & tâm linh',
+      subtitle: 'Thanh âm linh thiêng của bộ 6 chiêng bằng kết nối đất trời và cộng đồng',
+      shortDesc:
+        'Nghệ thuật diễn tấu bộ 6 chiếc chiêng bằng (không núm) độc đáo của đồng bào X\'tiêng Sóc Bom Bo — nơi mỗi nghệ nhân giữ một cao độ riêng để dệt nên bản hòa âm đại ngàn ngân vang.',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Biên chế 6 chiêng bằng đặc trưng',
+      heroImage: 'public/images/cong-chieng.jpg',
+      heroCaption: 'Các nghệ nhân X\'tiêng trong trang phục thổ cẩm diễn tấu bộ chiêng bằng tại Sóc Bom Bo.',
+      specs: [
+        { value: 'Bộ 6 chiêng bằng', label: 'Biên chế truyền thống' },
+        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
+        { value: 'Hợp kim đồng – thiếc', label: 'Chất liệu chế tác' },
+        { value: '6 nghệ nhân hòa tấu', label: 'Hình thức diễn tấu' }
+      ],
+      introQuote:
+        'Một chiếc chiêng đứng riêng chỉ là một tiếng ngân lẻ loi; sáu chiếc chiêng nắm tay nhau trong vòng tròn mới đánh thức được linh hồn của núi rừng Sóc Bom Bo.',
+      introParagraphs: [
+        'Nét đặc trưng nổi bật trong kho tàng âm nhạc dân gian của đồng bào X\'tiêng tại Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai) là bộ 6 chiếc chiêng bằng không núm có kích thước giảm dần từ lớn đến nhỏ. Bên cạnh bộ 6 chiêng diễn tấu truyền thống, Khu bảo tồn Sóc Bom Bo còn trưng bày bộ cồng chiêng kích thước kỷ lục cùng dàn đàn đá cổ đầy tự hào.',
+        'Khi diễn tấu, sáu nghệ nhân X\'tiêng khoác trang phục thổ cẩm đen – đỏ truyền thống, đứng thành vòng tròn quanh đống lửa hoặc di chuyển nhịp nhàng quanh ché rượu cần. Tay trái giữ vành chiêng để điều tiết độ ngân rung, tay phải dùng dùi bọc vải hoặc nắm tay gõ nhịp lên mặt đồng. Kỹ thuật "ngắt âm" và "buông ngân" tinh tế bằng lòng bàn tay tạo nên lớp hòa âm dày dặn, trầm hùng mà cuốn hút.'
+      ],
+      soundLab: {
+        type: 'gong',
+        title: 'Phòng Âm Thanh: Diễn Tấu Bộ 6 Chiêng Bằng X\'tiêng',
+        desc: 'Chạm vào từng chiếc chiêng đồng bên dưới để cảm nhận dải âm trầm – bổng từ Chiêng Mẹ đến Chiêng Út, hoặc bấm phát bản hòa tấu "Mừng Lúa Mới".'
+      },
+      dioramaHotspots: [
+        {
+          id: 'chieng-me',
+          label: '1',
+          pos3d: { x: -1.1, y: 0.35, z: 0.05 },
+          title: 'Chiêng Mẹ (Chiếc Lớn Nhất)',
+          desc: 'Đường kính lớn nhất (khoảng 50–55cm), âm trầm sâu và độ ngân dài nhất, giữ vai trò nền tảng và dẫn dắt nhịp điệu chung cho toàn dàn.'
+        },
+        {
+          id: 'bo-sau-chiec',
+          label: '2',
+          pos3d: { x: 0.15, y: 0.42, z: 0.08 },
+          title: 'Hàng Chiêng Bậc Thang 6 Âm',
+          desc: 'Sáu chiếc chiêng bằng sắp xếp theo kích thước giảm dần tạo thành thang âm đặc trưng của người X\'tiêng, đan cài tiết tấu đối đáp linh hoạt.'
+        },
+        {
+          id: 'gia-treo',
+          label: '3',
+          pos3d: { x: 0, y: 1.08, z: -0.05 },
+          title: 'Giá Gỗ & Dây Treo Mây Rừng',
+          desc: 'Khung gỗ rừng chắc chắn kết hợp dây mây bện giúp chiêng treo tự do, giữ trọn độ cộng hưởng vang xa khi gõ.'
+        },
+        {
+          id: 'tho-cam',
+          label: '4',
+          pos3d: { x: 1.15, y: -0.15, z: 0.15 },
+          title: 'Trang Phục Thổ Cẩm Đỏ – Đen',
+          desc: 'Nghệ nhân diễn tấu khoác trang phục dệt thổ cẩm truyền thống nền chàm đen điểm hoa văn đỏ, trắng biểu trưng cho đất, lửa và sự tinh khiết.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Tiếng nói kết nối giữa con người và Yàng',
+          text: 'Từ thuở khai sơn lập sóc, người X\'tiêng tin rằng mỗi chiếc chiêng đều có linh hồn. Tiếng chiêng vang lên để mời thần linh chứng giám mọi lễ nghi quan trọng trong vòng đời người.'
+        },
+        {
+          era: 'Hoàn thiện nghệ thuật chỉnh chiêng bằng thính giác',
+          text: 'Các già làng và nghệ nhân cao tuổi lưu giữ bí quyết "chỉnh chiêng" bằng búa gỗ và đôi tai tinh nhạy — cân chỉnh chuẩn xác cao độ cho đủ bộ 6 chiếc hòa quyện.'
+        },
+        {
+          era: 'Không gian trưng bày & diễn tấu tại Khu bảo tồn Sóc Bom Bo',
+          text: 'Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo lưu giữ nhiều bộ chiêng cổ quý giá cùng bộ cồng chiêng lớn nhất Việt Nam, trở thành điểm hẹn văn hóa tiêu biểu.'
+        },
+        {
+          era: 'Truyền dạy cho lớp nghệ nhân trẻ xã Bom Bo, Thành phố Đồng Nai',
+          text: 'Các đội cồng chiêng thanh thiếu niên X\'tiêng tại xã Bom Bo thường xuyên tập luyện, biểu diễn trong các dịp lễ hội cộng đồng, giữ tiếng chiêng ngân mãi giữa đại ngàn.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Chọn bộ chiêng đồng và nghi lễ chỉnh âm',
+          desc: 'Một bộ chiêng chuẩn gồm 6 chiếc chiêng bằng có độ dày và tỷ lệ hợp kim đồng – thiếc đồng đều. Trước ngày hội, nghệ nhân cao tuổi lắng nghe từng chiếc, điều chỉnh cao độ để cả 6 âm tạo thành chuỗi hòa thanh chặt chẽ.',
+          note: 'Kỹ nghệ tinh vi: Người chỉnh chiêng nắm giữ bí quyết cân bằng từng tần số cộng hưởng nên luôn được cả sóc kính trọng.',
+          image: 'public/images/bo-chieng-can-canh.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Cầm chiêng và kỹ thuật hãm âm bằng tay trái',
+          desc: 'Người chơi luồn dây treo qua cổ tay trái, giữ mặt chiêng hướng ra ngoài sao cho không chạm vào thân người. Lòng bàn tay trái áp nhẹ vào mặt sau chiêng đúng khoảnh khắc để chặn tiếng ngân hoặc tạo độ rung.',
+          note: 'Linh hồn diễn tấu: Sự đan xen giữa tiếng "ngân mở" và tiếng "hãm gọn" tạo ra tiết tấu rộn ràng đặc trưng X\'tiêng.',
+          image: 'public/images/cong-chieng.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Phối hợp vòng tròn 6 nghệ nhân đối đáp',
+          desc: 'Chiêng lớn (Chiêng Mẹ) khởi nhịp trầm làm trục giữ tiết tấu; các chiêng trung và chiêng nhỏ lần lượt chen vào những phách nghịch, đan chéo nhau mượt mà như dòng suối chảy mà không bao giờ rối nhịp.',
+          note: 'Tinh thần đồng đội: Vẻ đẹp trọn vẹn chỉ xuất hiện khi cả 6 nghệ nhân cùng lắng nghe và nâng đỡ nhịp cho nhau.',
+          image: 'public/images/vong-xoang.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Hòa quyện cùng vòng xoang và không gian Sóc Bom Bo',
+          desc: 'Khi giai điệu lên cao trào, đội chiêng bước đều nhịp quanh sân hội và ché rượu cần. Dân làng nối tay múa xoang rộn ràng, đưa tiếng chiêng bay xa qua những tán rừng xanh Sóc Bom Bo.',
+          note: 'Không gian thiêng: Âm thanh cồng chiêng sống trọn vẹn nhất khi vang lên giữa thiên nhiên và vòng tay cộng đồng.',
+          image: 'public/images/soc-bom-bo-village.jpg'
+        }
+      ]
+    }
+  },
+
+  stories: [
+    {
+      id: 'tieng-chay-1965',
+      tag: 'Lịch sử',
+      category: 'gia-gao',
+      date: 'Tư liệu lịch sử Bom Bo',
+      title: 'Đêm đuốc lồ ô năm 1965 và bản anh hùng ca Tiếng chày trên Sóc Bom Bo',
+      excerpt:
+        'Câu chuyện có thật về ba ngày đêm không ngủ của đồng bào X\'tiêng giã gạo nuôi quân trong chiến dịch Phước Long – Đồng Xoài.',
+      image: 'public/images/gia-gao.jpg',
+      quote:
+        '“Đuốc lồ ô bập bùng lên ánh lửa, sóc Bom Bo rộn rã tiếng chày khuya...” — Ký ức hào hùng không bao giờ phai.',
+      content: [
+        'Mùa hè năm 1965, chuẩn bị cho chiến dịch Phước Long – Đồng Xoài, yêu cầu lương thực cho bộ đội trở nên cấp bách hơn bao giờ hết. Tại Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai), đồng bào dân tộc X\'tiêng đã không ngần ngại gom hết số lúa dự trữ, huy động toàn bộ cối gỗ và chày tay trong sóc để giã gạo ngày đêm.',
+        'Đêm xuống giữa rừng sâu không có ánh điện, bà con chẻ những ống tre lồ ô khô bó thành đuốc cắm quanh sân. Dưới ánh lửa bập bùng, từng cặp, từng nhóm bốn người thay nhau giữ nhịp chày "cắc cùm cum" không ngơi nghỉ. Chỉ trong vài ngày ngắn ngủi, hàng tấn gạo trắng thơm đã kịp chuyển ra tiền tuyến.',
+        'Chính khung cảnh lạc quan, hào hùng và giàu chất thơ ấy đã khơi nguồn cảm hứng để cố nhạc sĩ Xuân Hồng viết nên ca khúc "Tiếng chày trên Sóc Bom Bo" — đưa hình ảnh đồng bào X\'tiêng sống mãi trong trái tim nhiều thế hệ người Việt.'
+      ]
+    },
+    {
+      id: 'bi-quyet-men-la',
+      tag: 'Di sản Quốc gia',
+      category: 'ruou-can',
+      date: 'Nghệ nhân xã Bom Bo',
+      title: 'Vào rừng tìm vỏ cây Tôm cray năng: Bí quyết ủ nên ché rượu cần Đ\'rắp S\'lung',
+      excerpt:
+        'Không dùng phụ gia công nghiệp, hương vị đắng dịu – ngọt sâu của rượu cần X\'tiêng bắt đầu từ những chuyến vào rừng hái vỏ cây và lá thuốc bản địa.',
+      image: 'public/images/gia-men-la.jpg',
+      quote:
+        'Làm men rượu cần cũng như giữ lửa bếp nhà dài — vội vàng một bước là mất đi hương rừng nguyên sơ.',
+      content: [
+        'Để có một ché rượu cần Đ\'rắp S\'lung thơm dịu, uống vào thấy ấm bụng và đậm vị núi rừng, công đoạn quan trọng bậc nhất là làm bánh men lá. Các nghệ nhân X\'tiêng am hiểu từng tán rừng quanh vùng Bom Bo: biết cách tìm vỏ cây Tôm cray năng và nhiều loài rễ lá thuốc tự nhiên có vị thơm ngọt.',
+        'Sau khi mang về, vỏ cây và thảo mộc được rửa sạch bằng nước suối, phơi khô rồi đưa vào cối gỗ giã mịn cùng bột gạo nếp ngâm. Người làm men nặn thành từng viên nhỏ, ủ cho lên tơ trắng rồi hong khô dần trên gác bếp củi.',
+        'Khi trộn cùng cơm nếp rẫy và vỏ trấu sạch ủ kín trong chiếc ché cổ, thời gian sẽ biến sản vật núi rừng thành Di sản văn hóa phi vật thể quốc gia gắn kết lòng người.'
+      ]
+    },
+    {
+      id: 'giai-ma-sau-chieng',
+      tag: 'Âm nhạc di sản',
+      category: 'cong-chieng',
+      date: 'Không gian Cồng chiêng',
+      title: 'Giải mã thang âm bộ 6 chiêng bằng: Khi sáu bàn tay dệt nên tiếng đại ngàn',
+      excerpt:
+        'Vì sao người X\'tiêng trân quý bộ 6 chiêng không núm và làm thế nào kỹ thuật hãm âm bằng lòng bàn tay tạo ra sức mê hoặc kỳ lạ?',
+      image: 'public/images/cong-chieng.jpg',
+      quote:
+        'Mỗi chiếc chiêng chỉ mang một nốt nhạc, nhưng khi sáu người đứng thành vòng tròn, cả cánh rừng như cất tiếng hát.',
+      content: [
+        'Trong kho tàng nhạc cụ dân tộc Việt Nam, bộ 6 chiêng bằng (không núm) của đồng bào X\'tiêng mang một màu sắc âm học rất riêng. Không có phần núm nhô cao như cồng ở nhiều địa phương khác, mặt chiêng phẳng cho phép nghệ nhân khai thác độ cộng hưởng rộng và biến hóa sắc thái linh hoạt bằng lòng bàn tay trái.',
+        'Sáu chiếc chiêng phân chia rõ vai trò: chiếc lớn nhất giữ âm trầm nền tảng, các chiếc kế tiếp đan xen tiết tấu đảo phách và ngân đối đáp. Nghệ thuật đỉnh cao nằm ở khoảng lặng chính xác giữa các nhịp gõ.',
+        'Ngày nay, các lớp truyền dạy đánh chiêng tại xã Bom Bo, Thành phố Đồng Nai đang giúp thế hệ trẻ X\'tiêng tự hào tiếp nối thanh âm của cha ông.'
+      ]
+    },
+    {
+      id: 'nha-dai-bep-lua',
+      tag: 'Kiến trúc & Đời sống',
+      category: 'all',
+      date: 'Khu bảo tồn Sóc Bom Bo',
+      title: 'Toàn cảnh Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo hôm nay',
+      excerpt:
+        'Tọa lạc tại thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai, khu bảo tồn lưu giữ trọn vẹn kiến trúc nhà dài, ché cổ, dàn cồng chiêng lớn và ký ức giã gạo nuôi quân.',
+      image: 'public/images/soc-bom-bo-village.jpg',
+      quote:
+        'Bước qua cổng Khu bảo tồn Sóc Bom Bo là bước vào không gian của ký ức anh hùng, tiếng chiêng và lòng hiếu khách nồng hậu.',
+      content: [
+        'Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo (hiện thuộc thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai — trước đây thuộc huyện Bù Đăng, tỉnh Bình Phước) có diện tích hơn 100 ha nằm giữa màu xanh bạt ngàn của đại ngàn Đông Nam Bộ.',
+        'Nơi đây quy tụ hệ thống nhà dài truyền thống lợp mái tranh, khu trưng bày hiện vật cồng chiêng, đàn đá cổ, hàng ché rượu cần và sân tái hiện hoạt động giã gạo chày tay nuôi quân năm 1965. Không gian mở giữa thiên nhiên giúp du khách cảm nhận trọn vẹn nhịp sống văn hóa bản địa.'
+      ]
+    },
+    {
+      id: 'coi-chay-thu-cong',
+      tag: 'Kỹ nghệ thủ công',
+      category: 'gia-gao',
+      date: 'Nghề truyền thống X\'tiêng',
+      title: 'Từ chiếc cối gỗ nguyên khối đến nia tre sẩy gạo trong đời sống X\'tiêng',
+      excerpt:
+        'Mỗi dụng cụ giã gạo đều được chế tác tỉ mỉ từ gỗ rừng và tre lồ ô để tạo nên nhịp "cắc cùm cum" vang giòn và giữ nguyên hương vị hạt lúa rẫy.',
+      image: 'public/images/nia-say-gao.jpg',
+      quote:
+        'Chiếc cối tốt không chỉ bền gỗ mà còn phải "biết hát" — phát ra tiếng vang ấm mỗi khi chày chạm đáy.',
+      content: [
+        'Khác với cối đá ở vùng đồng bằng, cối giã gạo của người X\'tiêng được đẽo từ một khúc gỗ rừng nguyên khối thẳng thớ, rắn chắc và ít nứt nẻ. Lòng cối được khoét sâu có độ cong chuẩn xác để mỗi cú giã từ chày tay đều đẩy hạt lúa tự đảo vòng.',
+        'Đi cùng cối gỗ là những chiếc nia đan thủ công từ nan lồ ô vót mỏng. Khi sẩy gạo trong gió, đôi tay uyển chuyển của phụ nữ X\'tiêng khiến công việc lao động thường ngày trở thành một vũ điệu mộc mạc mà duyên dáng.'
+      ]
+    },
+    {
+      id: 'the-he-tre-so-hoa',
+      tag: 'Bảo tồn số',
+      category: 'cong-chieng',
+      date: 'Góc nhìn hôm nay',
+      title: 'Chạm gần hơn vào di sản Sóc Bom Bo bằng mô hình 3D và trải nghiệm âm thanh số',
+      excerpt:
+        'Khi tư liệu thực tế kết hợp cùng công nghệ kể chuyện trực quan, văn hóa X\'tiêng có thêm cánh cửa mới đến gần hơn với học sinh, sinh viên và bạn bè khắp nơi.',
+      image: 'public/images/bo-chieng-can-canh.jpg',
+      quote:
+        'Số hóa không thay thế trải nghiệm trực tiếp tại buôn sóc, mà đánh thức tình yêu để mọi người tìm về với cội nguồn Sóc Bom Bo.',
+      content: [
+        'Trong nhịp sống hiện đại, việc giới thiệu di sản văn hóa dân tộc thiểu số không chỉ dừng lại ở các trang sách tĩnh. Bằng cách kết hợp ảnh tư liệu thực tế, mô hình 3D xoay tương tác và phòng mô phỏng âm thanh cồng chiêng — nhịp chày giã gạo, những giá trị truyền thống của Sóc Bom Bo trở nên sống động và dễ tiếp cận hơn.',
+        'Mỗi lượt chạm để lắng nghe tiếng chiêng bằng hay xoay ngắm cấu tạo chiếc ché rượu cần đều là một nhịp cầu nuôi dưỡng niềm tự hào về bản sắc văn hóa Việt Nam.'
+      ]
+    }
+  ],
+
+  reflections: [
+    {
+      quote:
+        'Nghe lại nhịp chày "cắc cùm cum" cùng tiếng bộ 6 chiêng bằng trên nền giao diện hiện đại mà vẫn giữ trọn chất mộc mạc, cảm giác như đang đứng giữa sân lễ hội Sóc Bom Bo vậy.',
+      name: 'Nguyễn Minh Quân',
+      role: 'Nghiên cứu văn hóa dân gian Đông Nam Bộ'
+    },
+    {
+      quote:
+        'Thông tin địa danh mới tại xã Bom Bo, Thành phố Đồng Nai cùng ảnh tư liệu thực tế và mô hình 3D rất trực quan — hữu ích cho học sinh tìm hiểu lịch sử, văn hóa địa phương.',
+      name: 'Trần Thảo Vy',
+      role: 'Giáo viên Lịch sử – Địa lý địa phương'
+    },
+    {
+      quote:
+        'Mỗi khi nghe tiếng chiêng X\'tiêng ngân lên, chúng tôi lại thấy tự hào vì di sản ông cha ở Sóc Bom Bo đang được thế hệ trẻ trân trọng, giới thiệu rộng rãi đến mọi miền.',
+      name: 'Điểu K\'Lâm',
+      role: 'Thành viên đội nghệ nhân trẻ xã Bom Bo'
+    }
+  ],
+
+  coreValues: [
+    {
+      num: '01',
+      en: 'Cultural Authenticity',
+      vi: 'GÌN GIỮ BẢN SẮC VĂN HÓA',
+      icon: 'shield',
+      desc: 'Tôn trọng tuyệt đối tri thức bản địa, tên gọi gốc (Đ\'rắp S\'lung, bộ 6 chiêng bằng, nhịp chày Tơ-pal), hình ảnh tư liệu thực tế và nghi lễ nguyên bản của đồng bào X\'tiêng Sóc Bom Bo.'
+    },
+    {
+      num: '02',
+      en: 'Historical Memory',
+      vi: 'KÝ ỨC HÀO HÙNG BOM BO',
+      icon: 'flame',
+      desc: 'Lưu giữ trang sử vàng năm 1965 về những đêm sáng đuốc lồ ô giã gạo nuôi quân trên Sóc Bom Bo, truyền ngọn lửa tự hào dân tộc đến các thế hệ hôm nay.'
+    },
+    {
+      num: '03',
+      en: 'Cultural Learning',
+      vi: 'LAN TỎA TRI THỨC VĂN HÓA',
+      icon: 'book',
+      desc: 'Chuyển tải câu chuyện và tri thức văn hóa thành những trải nghiệm trực quan, dễ tiếp cận với mô hình 3D xoay tương tác và phòng âm thanh cồng chiêng, nhịp chày.'
+    },
+    {
+      num: '04',
+      en: 'Community Connection',
+      vi: 'KẾT NỐI CỘNG ĐỒNG',
+      icon: 'users',
+      desc: 'Thúc đẩy sự kết nối giữa thế hệ trẻ, du khách, nhà nghiên cứu và cộng đồng nghệ nhân X\'tiêng tại xã Bom Bo, Thành phố Đồng Nai nhằm cùng nhau trân quý di sản.'
+    },
+    {
+      num: '05',
+      en: 'Sustainability',
+      vi: 'BẢO TỒN PHI THƯƠNG MẠI',
+      icon: 'leaf',
+      desc: 'Cam kết duy trì không gian giới thiệu văn hóa thuần túy, trong sáng, hoàn toàn không phục vụ mục đích mua bán thương mại mà hướng tới bảo tồn bền vững lâu dài.'
+    }
+  ]
+};
