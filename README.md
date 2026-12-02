@@ -1,6 +1,6 @@
 # Nghề Xưa Nét Mới — Di Sản Dân Tộc X'tiêng Sóc Bom Bo
 
-Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc X'tiêng tại Sóc Bom Bo, Đồng Nai: Giã gạo chày tay, Rượu cần Đ'rắp S'lung, Cồng chiêng X'tiêng và mô hình 3D tương tác (Three.js).
+Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc X'tiêng tại Sóc Bom Bo, Đồng Nai: Nhà dài trệt sát mặt đất (không chân sàn), Giã gạo chày tay, Rượu cần Đ'rắp S'lung, Cồng chiêng X'tiêng và mô hình 3D tương tác (Three.js).
 
 ## Cấu trúc thư mục
 
@@ -28,3 +28,4 @@ python -m http.server 8080
 3. Kết nối repo GitHub:
    - Nếu dùng **Blueprint**: Render tự đọc file `render.yaml`.
    - Nếu tạo **Static Site** thủ công: để **Build Command** trống, **Publish Directory** là `.`.
+

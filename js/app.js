@@ -3,11 +3,12 @@
    Theme: Di Sản Văn Hóa Dân Tộc X'tiêng — Sóc Bom Bo, Thành phố Đồng Nai
    Routes:
      #home
-     #villages                (Câu Chuyện — 1:1 /villages collage + stats + cards)
-     #villages/gia-gao        (Detail page — 1:1 split hero + stacked red 3D card)
+     #villages                (Câu Chuyện — /villages collage + stats + 4 heritage cards)
+     #villages/gia-gao        (Detail page — split hero + stacked red 3D card)
      #villages/ruou-can
      #villages/cong-chieng
-     #gioi-thieu              (Về chúng tôi — 1:1 crimson hero + 5-strip + 5 core values)
+     #villages/nha-dai        (Nhà dài X'tiêng — ground-level, no stilts 3D diorama)
+     #gioi-thieu              (Về chúng tôi — crimson hero + 5-strip + 5 core values)
      #bai-viet                (Tư liệu văn hóa — filterable stories + modal)
    Zero commerce, zero login, purely non-commercial cultural showcase.
    ========================================================================== */
@@ -49,7 +50,8 @@
     return [
       DATA.heritages['gia-gao'],
       DATA.heritages['ruou-can'],
-      DATA.heritages['cong-chieng']
+      DATA.heritages['cong-chieng'],
+      DATA.heritages['nha-dai']
     ];
   }
 
@@ -115,6 +117,7 @@
     const giaGao = DATA.heritages['gia-gao'];
     const ruouCan = DATA.heritages['ruou-can'];
     const congChieng = DATA.heritages['cong-chieng'];
+    const nhaDai = DATA.heritages['nha-dai'];
     const featuredStories = DATA.stories.slice(0, 3);
 
     appMain.innerHTML = `
@@ -131,7 +134,7 @@
                 <div class="hero-v1-meta">📍 Thôn Bom Bo · Xã Bom Bo · Thành phố Đồng Nai</div>
                 <h1 class="hero-v1-headline">Tinh hoa X'tiêng Bom Bo, trải nghiệm văn hóa số.</h1>
                 <p class="hero-v1-lead">
-                  Không gian giới thiệu ba di sản đặc sắc của đồng bào dân tộc X'tiêng qua ảnh tư liệu thật, mô hình tiểu cảnh 3D tương tác và phòng âm thanh cồng chiêng – nhịp chày.
+                  Không gian giới thiệu bốn di sản đặc sắc của đồng bào dân tộc X'tiêng qua ảnh tư liệu thật, mô hình tiểu cảnh 3D tương tác (nhà dài trệt sát mặt đất, giã gạo, rượu cần, cồng chiêng) và phòng âm thanh truyền thống.
                 </p>
               </div>
               <div class="hero-v1-actions">
@@ -168,10 +171,19 @@
                 </div>
               </a>
 
-              <a href="#villages/cong-chieng" class="mosaic-tile mosaic-tile--wide reveal">
+              <a href="#villages/cong-chieng" class="mosaic-tile reveal">
                 <img src="${congChieng.heroImage}" alt="${congChieng.name}" />
                 <div class="mosaic-tile-label">
                   CỒNG CHIÊNG X'TIÊNG
+                  <div class="mosaic-tile-rule"></div>
+                </div>
+              </a>
+
+              <a href="#villages/nha-dai" class="mosaic-tile reveal">
+                <img src="${nhaDai.heroImage}" alt="${nhaDai.name}" />
+                <div class="mosaic-tile-label">
+                  NHÀ DÀI X'TIÊNG
+                  <span class="mosaic-tile-sub">Nhà trệt sát đất · Không chân sàn</span>
                   <div class="mosaic-tile-rule"></div>
                 </div>
               </a>
@@ -219,7 +231,7 @@
                 <div class="metric-cell-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
-                <div class="metric-cell-num">03</div>
+                <div class="metric-cell-num">04</div>
                 <div class="metric-cell-label">Di sản X'tiêng tiêu biểu</div>
               </div>
               <div>
@@ -254,14 +266,15 @@
               <div class="chapter-eyebrow" style="color: var(--crimson);">TIỂU CẢNH 3D WEBGL TƯƠNG TÁC</div>
               <h2 class="display-heading-coral">Xoay Ngắm Tiểu Cảnh Sóc Bom Bo 360°</h2>
               <div class="home-3d-tabs" role="tablist">
-                <button type="button" class="home-3d-tab is-active" data-home3d="gia-gao">Giã gạo chày tay</button>
+                <button type="button" class="home-3d-tab is-active" data-home3d="nha-dai">Nhà dài X'tiêng</button>
+                <button type="button" class="home-3d-tab" data-home3d="gia-gao">Giã gạo chày tay</button>
                 <button type="button" class="home-3d-tab" data-home3d="ruou-can">Rượu cần Bom Bo</button>
                 <button type="button" class="home-3d-tab" data-home3d="cong-chieng">Cồng chiêng X'tiêng</button>
               </div>
               <p class="home-3d-caption" id="home3DCaption">
-                Tiểu cảnh nhà dài mái tranh X'tiêng cùng cối gỗ, hai chày tay nhịp nhàng và ánh đuốc lồ ô rực sáng giữa sân Sóc Bom Bo. Kéo chuột để xoay 360° hoặc cuộn để phóng to.
+                Kiến trúc nhà dài nền đất trệt (không có chân sàn) đặc trưng của người X'tiêng vùng cao Sóc Bom Bo — mái cỏ tranh buông sát mặt đất, vòm cửa tam giác chính giữa và hàng tượng gỗ dân gian trước sân.
               </p>
-              <a href="#villages/gia-gao" class="btn-pill-crimson" id="home3DLink">Xem chi tiết &amp; Nghe âm thanh →</a>
+              <a href="#villages/nha-dai" class="btn-pill-crimson" id="home3DLink">Xem chi tiết &amp; Khám phá kiến trúc →</a>
             </div>
 
             <div class="diorama-stage-box reveal" style="height: 390px; box-shadow: 0 12px 32px rgba(44, 33, 29, 0.08);">
@@ -321,15 +334,20 @@
       </div>
     `;
 
-    // Boot Interactive Three.js 3D preview on homepage with 3-pillar switcher
-    let currentHome3D = 'gia-gao';
+    // Boot Interactive Three.js 3D preview on homepage with 4-pillar switcher
+    let currentHome3D = 'nha-dai';
     const homeCanvas = document.getElementById('homeDioramaCanvas');
     const homeCaption = document.getElementById('home3DCaption');
     const homeLink = document.getElementById('home3DLink');
     const homeCaptions = {
-      'gia-gao': 'Tiểu cảnh nhà dài mái tranh X\'tiêng cùng cối gỗ nguyên khối, hai chày tay nhịp nhàng và ánh đuốc lồ ô rực sáng giữa sân Sóc Bom Bo.',
-      'ruou-can': 'Không gian nhà dài X\'tiêng với bộ ba ché rượu cần Đ\'rắp S\'lung men nâu bóng, lá chuối rừng, cần trúc cong và bếp lửa hồng.',
-      'cong-chieng': 'Nhà mái tranh trưng bày bộ 6 chiêng bằng đồng thau ánh kim cùng dải thổ cẩm X\'tiêng và ngọn lửa lễ hội Sóc Bom Bo.'
+      'nha-dai':
+        'Kiến trúc nhà dài nền đất trệt (không có chân sàn) đặc trưng của người X\'tiêng vùng cao Sóc Bom Bo — mái cỏ tranh buông sát mặt đất, vòm cửa tam giác chính giữa và hàng tượng gỗ dân gian trước sân.',
+      'gia-gao':
+        'Tiểu cảnh nhà dài trệt mái tranh X\'tiêng cùng cối gỗ nguyên khối, hai chày tay nhịp nhàng và ánh đuốc lồ ô rực sáng giữa sân Sóc Bom Bo.',
+      'ruou-can':
+        'Không gian nhà dài X\'tiêng với bộ ba ché rượu cần Đ\'rắp S\'lung men nâu bóng, lá chuối rừng, cần trúc cong và bếp lửa hồng.',
+      'cong-chieng':
+        'Nhà mái tranh trưng bày bộ 6 chiêng bằng đồng thau ánh kim cùng dải thổ cẩm X\'tiêng và ngọn lửa lễ hội Sóc Bom Bo.'
     };
 
     function mountHomeDiorama(kind) {
@@ -342,10 +360,14 @@
         activeDiorama = new window.Diorama3D(homeCanvas, kind, [], null);
       }
       if (homeCaption) homeCaption.textContent = homeCaptions[kind];
-      if (homeLink) homeLink.setAttribute('href', `#villages/${kind}`);
+      if (homeLink) {
+        homeLink.setAttribute('href', `#villages/${kind}`);
+        homeLink.textContent =
+          kind === 'nha-dai' ? 'Xem chi tiết & Khám phá kiến trúc →' : 'Xem chi tiết & Nghe âm thanh →';
+      }
     }
 
-    mountHomeDiorama('gia-gao');
+    mountHomeDiorama('nha-dai');
 
     appMain.querySelectorAll('.home-3d-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -397,6 +419,7 @@
             <img src="public/images/gia-gao.jpg" alt="" />
             <img src="public/images/cong-chieng.jpg" alt="" />
             <img src="public/images/ruou-can.jpg" alt="" />
+            <img src="public/images/nha-dai-bom-bo.jpg" alt="" />
           </div>
           <div class="villages-collage-fade"></div>
           <h1 class="villages-collage-title">Câu Chuyện<br />Sóc Bom Bo</h1>
@@ -407,7 +430,7 @@
           <div class="container">
             <div class="villages-stats-grid">
               <div>
-                <div class="vstat-num">3</div>
+                <div class="vstat-num">4</div>
                 <div class="vstat-label">DI SẢN X'TIÊNG</div>
               </div>
               <div>
@@ -490,7 +513,9 @@
                       ? '♪ Thử gõ bộ 6 chiêng bằng'
                       : item.id === 'gia-gao'
                         ? '♪ Nghe nhịp chày Bom Bo'
-                        : '✦ Khám phá nghi thức mời cần'
+                        : item.id === 'nha-dai'
+                          ? '✦ Khám phá cấu trúc nhà dài trệt'
+                          : '✦ Khám phá nghi thức mời cần'
                   }
                 </a>
               </div>
@@ -755,6 +780,26 @@
       `;
     }
 
+    if (item.soundLab.type === 'architecture') {
+      return `
+        <div class="sound-lab-top">
+          <div>
+            <h3>${item.soundLab.title}</h3>
+            <p>${item.soundLab.desc}</p>
+          </div>
+        </div>
+        <div class="ritual-tabs">
+          <button type="button" class="ritual-tab-btn is-active" data-arch="0"><small>Đặc trưng 01</small><strong>Nhà thấp sát đất, không chân</strong></button>
+          <button type="button" class="ritual-tab-btn" data-arch="1"><small>Đặc trưng 02</small><strong>Mái tranh dày buông thấp</strong></button>
+          <button type="button" class="ritual-tab-btn" data-arch="2"><small>Đặc trưng 03</small><strong>Vòm cửa chữ A chính giữa</strong></button>
+          <button type="button" class="ritual-tab-btn" data-arch="3"><small>Đặc trưng 04</small><strong>Dãy bếp lửa đại gia đình</strong></button>
+        </div>
+        <div class="ritual-detail-box" id="archDetailPanel">
+          Người X'tiêng nhánh Bù Lơ ở vùng cao đồi đất đỏ bazan Sóc Bom Bo dựng nhà trực tiếp trên nền đất đầm chặt, hoàn toàn không làm chân sàn cao như vùng trũng — giúp giữ ấm về đêm, tránh gió lùa dưới gầm và kết nối thẳng ra sân giã gạo.
+        </div>
+      `;
+    }
+
     return `
       <div class="sound-lab-top">
         <div>
@@ -831,6 +876,22 @@
           });
         });
       }
+    } else if (item.soundLab.type === 'architecture') {
+      const archTexts = [
+        'Người X\'tiêng nhánh Bù Lơ ở vùng cao đồi đất đỏ bazan Sóc Bom Bo dựng nhà trực tiếp trên nền đất đầm chặt, hoàn toàn không làm chân sàn cao như vùng trũng — giúp giữ ấm về đêm, tránh gió lùa dưới gầm và kết nối thẳng ra sân giã gạo.',
+        'Hai triền mái lợp cỏ tranh và lá mây rừng đổ dốc dài gần chạm mặt đất (chỉ cách nền đất khoảng một tầm khom lưng), tạo lớp áo cách nhiệt tự nhiên mát rượi giữa trưa nắng và chắn mưa dông đại ngàn.',
+        'Ngay tâm mặt mái trước nhô ra vòm hiên hình tam giác có diềm cỏ tranh rủ đặc trưng, mở lối cửa chính sát mặt đất dẫn thẳng vào không gian tiếp khách, nơi trưng bày hàng ché cổ và bộ chiêng quý.',
+        'Bên trong nhà dài không ngăn vách kín mà trải dọc theo lối đi chung; mỗi hộ gia đình hạt nhân chăm giữ một bếp lửa riêng có giàn gác hong lúa rẫy, cùng quây quần đầm ấm dưới một mái nhà.'
+      ];
+      const panel = document.getElementById('archDetailPanel');
+      const btns = document.querySelectorAll('[data-arch]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-arch'));
+          btns.forEach((x) => x.classList.toggle('is-active', x === b));
+          if (panel) panel.textContent = archTexts[idx];
+        });
+      });
     } else {
       const texts = [
         'Già làng hoặc chủ nhà long trọng tháo lớp lá bịt, khấn cảm tạ thần linh (Yàng) đã ban cho mùa lúa rẫy bội thu, cầu chúc sức khỏe và bình an cho buôn sóc cùng các vị khách quý.',
@@ -869,7 +930,7 @@
 
             <div class="about-stat-table">
               <div class="about-stat-row">
-                <div class="about-stat-val">3</div>
+                <div class="about-stat-val">4</div>
                 <div class="about-stat-lbl">DI SẢN X'TIÊNG</div>
               </div>
               <div class="about-stat-row">
@@ -894,7 +955,7 @@
               <div class="chapter-eyebrow">SỨ MỆNH BẢO TỒN</div>
               <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa Trong Nhịp Sống Mới</h2>
               <p>
-                Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa phi vật thể quý báu: nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
+                Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa bản địa quý báu: kiến trúc nhà dài nền đất trệt không chân sàn, nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
               </p>
               <p>
                 Trang web tái hiện các di sản này theo phong cách kể chuyện trực quan, gần gũi và hấp dẫn với nhịp sống đương đại — hoàn toàn chỉ phục vụ mục đích giới thiệu, học tập và lan tỏa văn hóa.
@@ -918,8 +979,8 @@
             <figcaption>Cồng chiêng X'tiêng</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/nia-say-gao.jpg" alt="Sẩy gạo nia tre" loading="lazy" />
-            <figcaption>Nia tre &amp; Thổ cẩm</figcaption>
+            <img src="public/images/nha-dai-bom-bo.jpg" alt="Nhà dài X'tiêng Sóc Bom Bo" loading="lazy" />
+            <figcaption>Nhà dài trệt X'tiêng</figcaption>
           </figure>
           <figure class="about-5strip-tile">
             <img src="public/images/vong-xoang.jpg" alt="Lễ hội Sóc Bom Bo" loading="lazy" />
@@ -976,6 +1037,7 @@
   function renderArticles() {
     const cats = [
       { id: 'all', label: 'Tất cả tư liệu' },
+      { id: 'nha-dai', label: 'Nhà dài X\'tiêng' },
       { id: 'gia-gao', label: 'Giã gạo chày tay' },
       { id: 'ruou-can', label: 'Rượu cần Bom Bo' },
       { id: 'cong-chieng', label: 'Cồng chiêng X\'tiêng' }

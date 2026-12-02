@@ -678,7 +678,7 @@ button {
 
 .showcase-mosaic {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 
@@ -1023,7 +1023,7 @@ button {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .villages-collage-bg img {
@@ -1087,7 +1087,7 @@ button {
 
 .villages-3-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 26px;
   margin-top: 38px;
 }
@@ -1790,7 +1790,7 @@ button {
 
 .other-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 380px));
+  grid-template-columns: repeat(3, minmax(0, 340px));
   justify-content: center;
   gap: 20px;
   margin-bottom: 30px;

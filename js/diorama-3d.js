@@ -2,9 +2,10 @@
    THREE.JS WEBGL PBR MINIATURE ARCHITECTURAL DIORAMA ENGINE
    Hand-crafted textured miniature Sóc Bom Bo dioramas matching the visual
    richness of the reference video's thatched village 3D models:
-     1. 'gia-gao'     — X'tiêng stilt longhouse, mortar, animated pestles, bamboo torches, banana tree
-     2. 'ruou-can'    — Bamboo stilt-house interior, 3 glazed lathe wine jars, curved bamboo straws, hearth
+     1. 'gia-gao'     — X'tiêng ground-level longhouse, mortar, animated pestles, bamboo torches
+     2. 'ruou-can'    — Ground-level longhouse yard, 3 glazed lathe wine jars, curved bamboo straws, hearth
      3. 'cong-chieng' — Thatched festival pavilion, carved rack with 6 metallic bronze gongs, campfire
+     4. 'nha-dai'     — Traditional X'tiêng Bù Lơ ground-level longhouse (no stilts), low sweeping thatched roof, central triangular gabled entrance, courtyard folk statues & shade trees
    Features: Procedural PBR textures, PCFSoftShadowMap, flickering firelight,
    smooth inertial Orbit drag + zoom, camera hotspot focus & live 3D pin projection.
    ========================================================================== */
@@ -211,8 +212,28 @@
     );
   }
 
+  function texLawnGrass() {
+    return getCachedTexture('lawngrass', () =>
+      makeCanvasTex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#5E8A38';
+        ctx.fillRect(0, 0, w, h);
+        const shades = ['#6E9E42', '#4D772B', '#7CB04B', '#88B856', '#446B24'];
+        for (let i = 0; i < 1400; i++) {
+          const x = Math.random() * w;
+          const y = Math.random() * h;
+          ctx.strokeStyle = shades[i % shades.length];
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + (Math.random() - 0.5) * 3, y - (4 + Math.random() * 7));
+          ctx.stroke();
+        }
+      }, 3, 3)
+    );
+  }
+
   // =========================================================================
-  // SHARED ARCHITECTURAL BUILDERS (Earth Island, Banana Tree, Stilt House)
+  // SHARED ARCHITECTURAL BUILDERS (Earth Island, Shade Trees, Ground Longhouse)
   // =========================================================================
   function buildEarthIsland(radius = 2.65) {
     const group = new THREE.Group();
@@ -333,143 +354,371 @@
     return g;
   }
 
-  function buildStiltLonghouse() {
+  // Authentic X'tiêng Bù Lơ Ground-Level Longhouse (Nhà dài trệt sát mặt đất, KHÔNG có chân sàn)
+  function buildXtiengGroundLonghouse(opts = {}) {
+    const compact = Boolean(opts.compact);
     const house = new THREE.Group();
+
     const woodMat = new THREE.MeshStandardMaterial({ map: texWood(), roughness: 0.82 });
+    const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x3f2412, roughness: 0.88 });
     const bambooMat = new THREE.MeshStandardMaterial({ map: texBambooWeave(), roughness: 0.86 });
     const thatchMat = new THREE.MeshStandardMaterial({
       map: texThatch(),
       bumpMap: texThatch(),
-      bumpScale: 0.04,
+      bumpScale: 0.045,
       roughness: 0.95
     });
+    const lateriteMat = new THREE.MeshStandardMaterial({ color: 0x7c482b, roughness: 0.94 });
 
-    // 8 hardwood stilt pillars
-    const xs = [-1.25, -0.42, 0.42, 1.25];
-    const zs = [-0.62, 0.52];
-    xs.forEach((px) => {
-      zs.forEach((pz) => {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.65, 8), woodMat);
-        post.position.set(px, 0.3, pz);
-        post.castShadow = true;
-        post.receiveShadow = true;
-        house.add(post);
-      });
-    });
+    const wallLen = compact ? 2.75 : 3.68;
+    const roofLen = compact ? 3.12 : 4.08;
+    const halfWallZ = compact ? 0.62 : 0.74;
+    const eaveZ = compact ? 1.08 : 1.32;
+    const eaveY = 0.2;
+    const ridgeY = compact ? 1.38 : 1.56;
 
-    // Raised bamboo stilt floor deck
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.09, 1.48), woodMat);
-    deck.position.set(0, 0.62, -0.02);
-    deck.castShadow = true;
-    deck.receiveShadow = true;
-    house.add(deck);
-
-    // Main woven bamboo cabin body (leaving open front porch)
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.96, 0.96), bambooMat);
-    cabin.position.set(0, 1.14, -0.22);
-    cabin.castShadow = true;
-    cabin.receiveShadow = true;
-    house.add(cabin);
-
-    // Warm lit interior doorway
-    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.06), woodMat);
-    doorFrame.position.set(0, 1.04, 0.27);
-    house.add(doorFrame);
-
-    const doorGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.4, 0.62),
-      new THREE.MeshBasicMaterial({ color: 0xffb65c })
+    // 1. Low compacted red-basalt earthen foundation pad flush with the ground (NO stilts!)
+    const plinth = new THREE.Mesh(
+      new THREE.BoxGeometry(wallLen + 0.24, 0.08, eaveZ * 1.72),
+      lateriteMat
     );
-    doorGlow.position.set(0, 1.03, 0.305);
-    house.add(doorGlow);
+    plinth.position.set(0, 0.04, 0);
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    house.add(plinth);
 
-    // Front porch posts & railing
-    [-1.25, 1.25].forEach((px) => {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.98, 8), woodMat);
-      p.position.set(px, 1.12, 0.6);
-      p.castShadow = true;
-      house.add(p);
+    // 2. Low ground-level woven bamboo & timber walls tucked deep beneath overhanging eaves
+    const wallH = compact ? 0.62 : 0.72;
+    const doorW = compact ? 0.54 : 0.66;
+    const sideSegW = (wallLen - doorW) / 2;
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(wallLen, wallH, 0.07), bambooMat);
+    backWall.position.set(0, 0.06 + wallH / 2, -halfWallZ);
+    backWall.castShadow = true;
+    backWall.receiveShadow = true;
+    house.add(backWall);
+
+    [-1, 1].forEach((dir) => {
+      const frontSeg = new THREE.Mesh(new THREE.BoxGeometry(sideSegW, wallH, 0.07), bambooMat);
+      frontSeg.position.set(dir * (doorW / 2 + sideSegW / 2), 0.06 + wallH / 2, halfWallZ);
+      frontSeg.castShadow = true;
+      frontSeg.receiveShadow = true;
+      house.add(frontSeg);
     });
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.05, 0.05), woodMat);
-    rail.position.set(-0.7, 1.02, 0.62);
-    house.add(rail);
 
-    // Draped X'tiêng thổ cẩm brocade cloth over porch railing!
-    const cloth = new THREE.Mesh(
-      new THREE.BoxGeometry(0.68, 0.44, 0.03),
-      new THREE.MeshStandardMaterial({ map: texThoCam(), roughness: 0.85 })
+    // Dark recessed interior chamber & warm hearth glow directly at ground level
+    const interiorBox = new THREE.Mesh(
+      new THREE.BoxGeometry(doorW + 0.3, wallH - 0.04, 0.45),
+      new THREE.MeshBasicMaterial({ color: 0x221108 })
     );
-    cloth.position.set(-0.72, 0.85, 0.65);
-    cloth.castShadow = true;
-    house.add(cloth);
+    interiorBox.position.set(0, 0.06 + (wallH - 0.04) / 2, halfWallZ - 0.24);
+    house.add(interiorBox);
 
-    // Notched wooden staircase leading to porch
-    const stairGroup = new THREE.Group();
-    stairGroup.position.set(0.62, 0.32, 0.92);
-    stairGroup.rotation.x = -0.58;
-    [-0.14, 0.14].forEach((sx) => {
-      const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.86, 6), woodMat);
-      railBar.position.x = sx;
-      railBar.castShadow = true;
-      stairGroup.add(railBar);
+    const hearthGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(doorW * 0.86, wallH * 0.78),
+      new THREE.MeshBasicMaterial({ color: 0xffa94d, transparent: true, opacity: 0.72 })
+    );
+    hearthGlow.position.set(0, 0.08 + wallH * 0.39, halfWallZ - 0.03);
+    house.add(hearthGlow);
+
+    // Ground-level hardwood doorframe (zero steps, flush with earth)
+    [-doorW / 2, doorW / 2].forEach((dx) => {
+      const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.065, wallH + 0.06, 0.09), darkWoodMat);
+      jamb.position.set(dx, 0.06 + (wallH + 0.06) / 2, halfWallZ + 0.01);
+      jamb.castShadow = true;
+      house.add(jamb);
     });
-    for (let s = 0; s < 5; s++) {
-      const rung = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.035, 0.06), woodMat);
-      rung.position.y = -0.32 + s * 0.16;
-      stairGroup.add(rung);
-    }
-    house.add(stairGroup);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.16, 0.07, 0.1), darkWoodMat);
+    lintel.position.set(0, 0.08 + wallH + 0.03, halfWallZ + 0.01);
+    house.add(lintel);
 
-    // Steep layered thatched gable roof (signature miniature look!)
-    const roofGroup = new THREE.Group();
-    roofGroup.position.set(0, 1.56, -0.02);
-
-    const roofLen = 3.18;
-    const slopeW = 1.28;
-    const pitch = 0.62;
-
-    const leftSlope = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.12, slopeW), thatchMat);
-    leftSlope.position.set(0, 0.38, -0.48);
-    leftSlope.rotation.x = -pitch;
-    leftSlope.castShadow = true;
-    leftSlope.receiveShadow = true;
-    roofGroup.add(leftSlope);
-
-    const rightSlope = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.12, slopeW), thatchMat);
-    rightSlope.position.set(0, 0.38, 0.48);
-    rightSlope.rotation.x = pitch;
-    rightSlope.castShadow = true;
-    rightSlope.receiveShadow = true;
-    roofGroup.add(rightSlope);
-
-    // Thick woven thatch ridge cap
-    const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, roofLen + 0.06, 10), thatchMat);
-    ridge.rotation.z = Math.PI / 2;
-    ridge.position.set(0, 0.78, 0);
-    ridge.castShadow = true;
-    roofGroup.add(ridge);
-
-    // Triangular gable end walls
+    // 3. Woven bamboo gable end walls (vách phên nứa mắt cáo ở hai đầu hồi)
     const gableShape = new THREE.Shape();
-    gableShape.moveTo(-0.92, 0);
-    gableShape.lineTo(0.92, 0);
-    gableShape.lineTo(0, 0.74);
+    const gHalf = eaveZ * 0.86;
+    gableShape.moveTo(-gHalf, 0.06);
+    gableShape.lineTo(gHalf, 0.06);
+    gableShape.lineTo(gHalf, eaveY + 0.16);
+    gableShape.lineTo(0, ridgeY - 0.05);
+    gableShape.lineTo(-gHalf, eaveY + 0.16);
     gableShape.closePath();
+
     const gableGeo = new THREE.ShapeGeometry(gableShape);
     const gableMat = new THREE.MeshStandardMaterial({
       map: texBambooWeave(),
       roughness: 0.88,
       side: THREE.DoubleSide
     });
-    [-1.24, 1.24].forEach((gx) => {
-      const g = new THREE.Mesh(gableGeo, gableMat);
-      g.position.set(gx, 0.04, 0);
-      g.rotation.y = Math.PI / 2;
-      roofGroup.add(g);
+    [-wallLen / 2, wallLen / 2].forEach((gx) => {
+      const gMesh = new THREE.Mesh(gableGeo, gableMat);
+      gMesh.position.set(gx, 0, 0);
+      gMesh.rotation.y = Math.PI / 2;
+      gMesh.castShadow = true;
+      gMesh.receiveShadow = true;
+      house.add(gMesh);
+
+      // Vertical hardwood end posts flush with ground
+      [-gHalf * 0.55, 0, gHalf * 0.55].forEach((gz) => {
+        const pH = gz === 0 ? ridgeY - 0.12 : wallH;
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, pH, 0.05), darkWoodMat);
+        post.position.set(gx, 0.06 + pH / 2, gz);
+        house.add(post);
+      });
     });
 
-    house.add(roofGroup);
+    // 4. Deep sweeping thatched roof sloping almost all the way down to the ground!
+    const dy = ridgeY - eaveY;
+    const dz = eaveZ;
+    const slopeAngle = Math.atan2(dy, dz);
+    const slopeSpan = Math.hypot(dy, dz) + 0.14;
+
+    const backSlope = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.11, slopeSpan), thatchMat);
+    backSlope.position.set(0, (ridgeY + eaveY) / 2, -dz / 2);
+    backSlope.rotation.x = -slopeAngle;
+    backSlope.castShadow = true;
+    backSlope.receiveShadow = true;
+    house.add(backSlope);
+
+    const frontSlope = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.11, slopeSpan), thatchMat);
+    frontSlope.position.set(0, (ridgeY + eaveY) / 2, dz / 2);
+    frontSlope.rotation.x = slopeAngle;
+    frontSlope.castShadow = true;
+    frontSlope.receiveShadow = true;
+    house.add(frontSlope);
+
+    // Horizontal bamboo tie-poles across the thatch slopes (nẹp tre dằn mái)
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x9b7640, roughness: 0.8 });
+    [0.32, 0.65].forEach((t) => {
+      const py = eaveY + dy * t + 0.065;
+      const pz = dz * (1 - t);
+      [-1, 1].forEach((side) => {
+        const batten = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, roofLen + 0.02, 6), poleMat);
+        batten.rotation.z = Math.PI / 2;
+        batten.position.set(0, py, side * pz);
+        house.add(batten);
+      });
+    });
+
+    // Thick woven ridge cap + traditional crossed bamboo ridgehorns
+    const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, roofLen + 0.08, 10), thatchMat);
+    ridge.rotation.z = Math.PI / 2;
+    ridge.position.set(0, ridgeY + 0.03, 0);
+    ridge.castShadow = true;
+    house.add(ridge);
+
+    if (!compact) {
+      [-1.75, -0.88, 0, 0.88, 1.75].forEach((rx) => {
+        [-1, 1].forEach((side) => {
+          const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.32, 5), poleMat);
+          horn.position.set(rx, ridgeY + 0.1, side * 0.05);
+          horn.rotation.x = side * 0.62;
+          house.add(horn);
+        });
+      });
+    }
+
+    // 5. Signature Central Triangular Gabled Entrance Porch (Vòm cửa chữ A chính giữa mái trước!)
+    const dormerGroup = new THREE.Group();
+    const dormerHalfW = compact ? 0.56 : 0.78;
+    const dormerApexY = compact ? 0.96 : 1.12;
+    const dormerFrontZ = eaveZ + (compact ? 0.08 : 0.14);
+    const dormerDepth = compact ? 0.58 : 0.76;
+    const wingSpan = Math.hypot(dormerHalfW, dormerApexY - eaveY) + 0.08;
+    const wingRoll = Math.atan2(dormerApexY - eaveY, dormerHalfW);
+
+    [-1, 1].forEach((side) => {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.095, dormerDepth), thatchMat);
+      wing.position.set(
+        side * (dormerHalfW * 0.48),
+        (dormerApexY + eaveY) / 2 + 0.03,
+        dormerFrontZ - dormerDepth * 0.44
+      );
+      wing.rotation.z = -side * wingRoll;
+      wing.rotation.x = 0.12;
+      wing.castShadow = true;
+      wing.receiveShadow = true;
+      dormerGroup.add(wing);
+
+      // Shaggy hanging golden thatch fringe along both angled gable eaves (exact photo detail!)
+      const tuftCount = compact ? 8 : 13;
+      const fringeMat = new THREE.MeshStandardMaterial({ color: 0xcfa35e, roughness: 0.92 });
+      for (let i = 0; i <= tuftCount; i++) {
+        const u = i / tuftCount;
+        const tx = side * (u * dormerHalfW);
+        const ty = dormerApexY - u * (dormerApexY - eaveY) - 0.03;
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.17, 5), fringeMat);
+        tuft.position.set(tx, ty, dormerFrontZ - 0.04);
+        tuft.rotation.x = Math.PI;
+        tuft.rotation.z = side * 0.12;
+        dormerGroup.add(tuft);
+      }
+    });
+
+    // Wooden A-frame support rafters & deep shaded triangular recess under the central gable
+    const recessShape = new THREE.Shape();
+    recessShape.moveTo(-dormerHalfW + 0.06, 0.06);
+    recessShape.lineTo(dormerHalfW - 0.06, 0.06);
+    recessShape.lineTo(0, dormerApexY - 0.05);
+    recessShape.closePath();
+    const recessMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(recessShape),
+      new THREE.MeshBasicMaterial({ color: 0x261309, side: THREE.DoubleSide })
+    );
+    recessMesh.position.set(0, 0, halfWallZ + 0.14);
+    dormerGroup.add(recessMesh);
+
+    // Warm glowing doorway visible inside the dark triangular porch
+    const porchDoorGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(doorW * 0.68, wallH * 0.68),
+      new THREE.MeshBasicMaterial({ color: 0xff9f38, transparent: true, opacity: 0.78 })
+    );
+    porchDoorGlow.position.set(0, 0.08 + wallH * 0.34, halfWallZ + 0.15);
+    dormerGroup.add(porchDoorGlow);
+
+    [-1, 1].forEach((side) => {
+      const supportPost = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, eaveY + 0.14, 6), darkWoodMat);
+      supportPost.position.set(side * (dormerHalfW - 0.05), (eaveY + 0.14) / 2, dormerFrontZ - 0.08);
+      supportPost.castShadow = true;
+      dormerGroup.add(supportPost);
+    });
+    house.add(dormerGroup);
+
+    // 6. Low under-eave rustic bamboo fence / bench & X'tiêng thổ cẩm accent
+    if (!compact) {
+      [-1.32, 1.32].forEach((bx) => {
+        const bench = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.04, 0.22), woodMat);
+        bench.position.set(bx, 0.2, eaveZ + 0.04);
+        bench.castShadow = true;
+        house.add(bench);
+        [-0.3, 0.3].forEach((lx) => {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.18, 0.18), darkWoodMat);
+          leg.position.set(bx + lx, 0.1, eaveZ + 0.04);
+          house.add(leg);
+        });
+      });
+
+      // Crossed bamboo rail on right front eave (visible in reference photo)
+      for (let i = 0; i < 4; i++) {
+        const rx = 0.95 + i * 0.24;
+        const xBar1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 5), poleMat);
+        xBar1.position.set(rx, 0.22, eaveZ - 0.02);
+        xBar1.rotation.z = 0.55;
+        const xBar2 = xBar1.clone();
+        xBar2.rotation.z = -0.55;
+        house.add(xBar1, xBar2);
+      }
+    } else {
+      // Draped X'tiêng thổ cẩm brocade cloth beside doorway for compact background scenes
+      const cloth = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.34, 0.03),
+        new THREE.MeshStandardMaterial({ map: texThoCam(), roughness: 0.85 })
+      );
+      cloth.position.set(-0.82, 0.36, halfWallZ + 0.05);
+      house.add(cloth);
+    }
+
     return house;
+  }
+
+  function buildShadeTree(x, z, scale = 1) {
+    const tree = new THREE.Group();
+    tree.position.set(x, 0, z);
+    tree.scale.setScalar(scale);
+
+    // Lower whitewashed trunk base + deep walnut upper trunk (just like Khu bảo tồn Sóc Bom Bo!)
+    const whiteBark = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.085, 0.11, 0.48, 9),
+      new THREE.MeshStandardMaterial({ color: 0xe6dfd3, roughness: 0.92 })
+    );
+    whiteBark.position.y = 0.24;
+    whiteBark.castShadow = true;
+    tree.add(whiteBark);
+
+    const upperTrunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.058, 0.085, 1.32, 9),
+      new THREE.MeshStandardMaterial({ color: 0x4a311e, roughness: 0.9 })
+    );
+    upperTrunk.position.y = 1.12;
+    upperTrunk.castShadow = true;
+    tree.add(upperTrunk);
+
+    // Forked branches
+    const branchMat = new THREE.MeshStandardMaterial({ color: 0x3d2717, roughness: 0.9 });
+    [
+      [-0.22, 1.76, 0.08, 0.48],
+      [0.24, 1.8, -0.06, -0.44]
+    ].forEach(([bx, by, bz, rotZ]) => {
+      const br = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.048, 0.52, 6), branchMat);
+      br.position.set(bx, by, bz);
+      br.rotation.z = rotZ;
+      tree.add(br);
+    });
+
+    // Rich emerald tropical foliage puffs
+    const leafColors = [0x265818, 0x316b20, 0x1f4a13, 0x3b7826];
+    [
+      [0, 2.16, 0, 0.58],
+      [-0.4, 1.98, 0.18, 0.45],
+      [0.42, 2.0, -0.14, 0.46],
+      [0.12, 2.05, 0.34, 0.42],
+      [-0.18, 2.08, -0.32, 0.42]
+    ].forEach(([cx, cy, cz, r], idx) => {
+      const crown = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(r, 1),
+        new THREE.MeshStandardMaterial({ color: leafColors[idx % leafColors.length], roughness: 0.78 })
+      );
+      crown.position.set(cx, cy, cz);
+      crown.scale.set(1.14, 0.8, 1.06);
+      crown.castShadow = true;
+      crown.receiveShadow = true;
+      tree.add(crown);
+    });
+
+    return tree;
+  }
+
+  function buildFolkWoodStatue(x, z, rotY = 0, withPestle = false) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    g.rotation.y = rotY;
+
+    const carvedOak = new THREE.MeshStandardMaterial({ color: 0xc48a47, roughness: 0.72 });
+    const baseLogMat = new THREE.MeshStandardMaterial({ color: 0x4b2c15, roughness: 0.88 });
+
+    // Raw log pedestal
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.105, 0.16, 10), baseLogMat);
+    ped.position.y = 0.08;
+    ped.castShadow = true;
+    g.add(ped);
+
+    // Carved torso & traditional skirt block
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.082, 0.36, 8), carvedOak);
+    body.position.y = 0.34;
+    body.castShadow = true;
+    g.add(body);
+
+    // Carved head + traditional X'tiêng headwrap crown
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), carvedOak);
+    head.scale.set(0.92, 1.15, 0.95);
+    head.position.y = 0.6;
+    head.castShadow = true;
+    g.add(head);
+
+    const headband = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.072, 0.072, 0.03, 10),
+      new THREE.MeshStandardMaterial({ color: 0x9e1b24, roughness: 0.8 })
+    );
+    headband.position.y = 0.63;
+    g.add(headband);
+
+    if (withPestle) {
+      const pestle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.58, 6), carvedOak);
+      pestle.position.set(0.085, 0.42, 0.05);
+      pestle.rotation.z = -0.1;
+      pestle.castShadow = true;
+      g.add(pestle);
+    }
+
+    return g;
   }
 
   function buildFireFlame(scale = 1) {
@@ -501,12 +750,15 @@
       this.time = 0;
 
       // Inertial orbit state
-      this.rotY = -0.45;
-      this.rotX = 0.36;
-      this.targetRotY = -0.45;
-      this.targetRotX = 0.36;
+      const initY = type === 'nha-dai' ? -0.32 : -0.45;
+      const initX = type === 'nha-dai' ? 0.24 : 0.36;
+      this.rotY = initY;
+      this.rotX = initX;
+      this.targetRotY = initY;
+      this.targetRotX = initX;
       this.zoom = 1.0;
       this.targetZoom = 1.0;
+      this.baseDist = type === 'nha-dai' ? 7.45 : 6.2;
       this.autoRotate = true;
       this.dragging = false;
       this.lastX = 0;
@@ -576,11 +828,15 @@
     }
 
     _buildModel() {
-      const island = buildEarthIsland(2.6);
+      const island = buildEarthIsland(this.type === 'nha-dai' ? 2.92 : 2.6);
+      if (this.type === 'nha-dai') {
+        island.scale.set(1.16, 1, 0.96);
+      }
       this.pivot.add(island);
 
       if (this.type === 'gia-gao') this._populateGiaGao();
       else if (this.type === 'ruou-can') this._populateRuouCan();
+      else if (this.type === 'nha-dai') this._populateNhaDai();
       else this._populateCongChieng();
     }
 
@@ -588,10 +844,10 @@
     // MODEL 1: GIÃ GẠO CHÀY TAY SÓC BOM BO
     // -----------------------------------------------------------------------
     _populateGiaGao() {
-      // Stilt longhouse in back
-      const house = buildStiltLonghouse();
-      house.position.set(0, 0, -0.78);
-      house.scale.setScalar(0.86);
+      // Ground-level X'tiêng longhouse in back (no stilts)
+      const house = buildXtiengGroundLonghouse({ compact: true });
+      house.position.set(0, 0, -0.82);
+      house.scale.setScalar(0.84);
       this.pivot.add(house);
 
       // Lush tropical banana tree & grass tufts
@@ -700,10 +956,10 @@
     // MODEL 2: RƯỢU CẦN X'TIÊNG (Đ'RẮP S'LUNG)
     // -----------------------------------------------------------------------
     _populateRuouCan() {
-      // Back stilt-house pavilion wall & thatched eaves
-      const house = buildStiltLonghouse();
-      house.position.set(0, 0, -1.02);
-      house.scale.setScalar(0.82);
+      // Back ground-level X'tiêng longhouse wall & low thatched eaves
+      const house = buildXtiengGroundLonghouse({ compact: true });
+      house.position.set(0, 0, -1.04);
+      house.scale.setScalar(0.8);
       this.pivot.add(house);
 
       this.pivot.add(buildBananaPlant(1.75, -0.35, 0.92));
@@ -960,6 +1216,87 @@
       };
     }
 
+    // -----------------------------------------------------------------------
+    // MODEL 4: NHÀ DÀI X'TIÊNG BÙ LƠ (NHÀ THẤP MẶT ĐẤT, KHÔNG CÓ CHÂN)
+    // -----------------------------------------------------------------------
+    _populateNhaDai() {
+      // Lush green park lawn across foreground courtyard (matching Khu bảo tồn Sóc Bom Bo photo!)
+      const lawnGeo = new THREE.CylinderGeometry(2.75, 2.75, 0.025, 36);
+      const lawn = new THREE.Mesh(
+        lawnGeo,
+        new THREE.MeshStandardMaterial({ map: texLawnGrass(), roughness: 0.9 })
+      );
+      lawn.scale.set(1.14, 1, 0.92);
+      lawn.position.set(0, 0.005, 0.05);
+      lawn.receiveShadow = true;
+      this.pivot.add(lawn);
+
+      // Full-length X'tiêng ground-level longhouse (no stilts, low sweeping thatched roof, central A-gable)
+      const house = buildXtiengGroundLonghouse({ compact: false });
+      house.position.set(0, 0, -0.38);
+      this.pivot.add(house);
+
+      // Paved stone walkway leading straight into the ground-level central doorway
+      const stonePathMat = new THREE.MeshStandardMaterial({ color: 0xcbc6bc, roughness: 0.88 });
+      for (let s = 0; s < 6; s++) {
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.026, 0.25), stonePathMat);
+        slab.position.set((s % 2 === 0 ? -1 : 1) * 0.02, 0.02, 0.48 + s * 0.29);
+        slab.receiveShadow = true;
+        this.pivot.add(slab);
+      }
+
+      // Tall whitewashed-base shade trees & tropical greenery framing the longhouse
+      this.pivot.add(buildShadeTree(-2.35, 0.58, 0.92));
+      this.pivot.add(buildShadeTree(2.38, -0.45, 0.84));
+      this.pivot.add(buildBananaPlant(-2.22, -1.15, 0.82));
+      this.pivot.add(buildGrassCluster(-1.55, 1.72, 7));
+      this.pivot.add(buildGrassCluster(1.62, 1.65, 7));
+
+      // Row of carved X'tiêng wooden folk statues & rustic wooden log mortars in courtyard (exact photo detail!)
+      this.pivot.add(buildFolkWoodStatue(-0.48, 1.48, 0.35, true));
+      this.pivot.add(buildFolkWoodStatue(0.46, 1.52, -0.38, true));
+      this.pivot.add(buildFolkWoodStatue(0.92, 1.38, -0.55, false));
+      this.pivot.add(buildFolkWoodStatue(-0.98, 1.32, 0.48, false));
+
+      // Carved wooden mortars (cối gỗ) lined along the lawn edge
+      const woodMat = new THREE.MeshStandardMaterial({ map: texWood(), roughness: 0.8 });
+      const miniMortarPts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.11, 0.0),
+        new THREE.Vector2(0.085, 0.11),
+        new THREE.Vector2(0.115, 0.22),
+        new THREE.Vector2(0.09, 0.22),
+        new THREE.Vector2(0.0, 0.12)
+      ];
+      const miniMortarGeo = new THREE.LatheGeometry(miniMortarPts, 14);
+      [
+        [-1.38, 1.22],
+        [-0.72, 1.42],
+        [0.68, 1.46],
+        [1.26, 1.26]
+      ].forEach(([mx, mz]) => {
+        const m = new THREE.Mesh(miniMortarGeo, woodMat);
+        m.position.set(mx, 0.015, mz);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        this.pivot.add(m);
+      });
+
+      // Warm hearth & doorway firelight breathing inside the ground-level central entrance
+      const innerFlame = buildFireFlame(0.65);
+      innerFlame.position.set(0, 0.12, 0.16);
+      this.pivot.add(innerFlame);
+      this.animRefs.flames = [innerFlame];
+      this.fireLight.position.set(0, 0.58, 0.55);
+
+      this.hotspotCoords = {
+        'mai-tranh-sat-dat': new THREE.Vector3(-1.22, 0.95, 0.25),
+        'nen-dat-khong-chan': new THREE.Vector3(1.38, 0.34, 0.88),
+        'vom-cua-tam-giac': new THREE.Vector3(0.0, 0.92, 0.98),
+        'san-tuong-go-coi': new THREE.Vector3(0.88, 0.52, 1.38)
+      };
+    }
+
     _bindEvents() {
       this._onResize = () => {
         if (!this.canvas.parentElement) return;
@@ -1026,8 +1363,8 @@
     }
 
     resetView() {
-      this.targetRotY = -0.45;
-      this.targetRotX = 0.36;
+      this.targetRotY = this.type === 'nha-dai' ? -0.32 : -0.45;
+      this.targetRotX = this.type === 'nha-dai' ? 0.24 : 0.36;
       this.targetZoom = 1.0;
       this.autoRotate = true;
     }
@@ -1071,9 +1408,10 @@
       this.zoom += (this.targetZoom - this.zoom) * 0.1;
 
       this.pivot.rotation.y = this.rotY;
-      const dist = 6.2 * this.zoom;
-      this.camera.position.set(0, 0.75 + Math.sin(this.rotX) * dist * 0.85, Math.cos(this.rotX) * dist);
-      this.camera.lookAt(0, 0.62, 0);
+      const dist = (this.baseDist || 6.2) * this.zoom;
+      const lookY = this.type === 'nha-dai' && this.hotspots.length ? 0.28 : 0.62;
+      this.camera.position.set(0, 0.72 + Math.sin(this.rotX) * dist * 0.85, Math.cos(this.rotX) * dist);
+      this.camera.lookAt(0, lookY, 0);
 
       // Animate cultural details
       if (this.animRefs.pestle1 && this.animRefs.pestle2) {

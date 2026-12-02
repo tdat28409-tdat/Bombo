@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATA: DI SẢN VĂN HÓA DÂN TỘC X'TIÊNG TẠI SÓC BOM BO (THÀNH PHỐ ĐỒNG NAI)
-   Chủ đề: Giã gạo chày tay · Rượu cần · Cồng chiêng (Phi thương mại)
+   Chủ đề: Giã gạo chày tay · Rượu cần · Cồng chiêng · Nhà dài X'tiêng (Phi thương mại)
    100% ảnh tư liệu thực tế + minh họa di sản Sóc Bom Bo
    ========================================================================== */
 
@@ -343,6 +343,119 @@ window.BOMBO_DATA = {
           image: 'public/images/soc-bom-bo-village.jpg'
         }
       ]
+    },
+
+    'nha-dai': {
+      id: 'nha-dai',
+      name: 'Nhà Dài X\'tiêng',
+      upperTitle: 'NHÀ DÀI X\'TIÊNG BOM BO',
+      badge: 'Di sản kiến trúc & không gian sống',
+      subtitle: 'Mái tranh buông sát đất đỏ vùng cao — tổ ấm đại gia đình không chân sàn của người X\'tiêng Bù Lơ',
+      shortDesc:
+        'Kiến trúc nhà dài trệt sát mặt đất (không làm chân sàn cao) đặc trưng của đồng bào X\'tiêng vùng cao Sóc Bom Bo — nổi bật với mái tranh dốc dài gần chạm đất, vòm cửa tam giác chính giữa và hàng bếp lửa nối kết nhiều thế hệ.',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Kiến trúc nhà trệt sát đất vùng cao',
+      heroImage: 'public/images/nha-dai-bom-bo.jpg',
+      heroCaption: 'Kiến trúc nhà dài truyền thống nền trệt sát mặt đất, mái tranh buông thấp của người X\'tiêng tại Khu bảo tồn Sóc Bom Bo.',
+      specs: [
+        { value: 'Nền đất trệt (Không chân)', label: 'Kết cấu đặc trưng vùng cao' },
+        { value: 'Xã Bom Bo, TP. Đồng Nai', label: 'Địa điểm hiện nay' },
+        { value: 'Gỗ rừng, Lồ ô & Cỏ tranh', label: 'Vật liệu tự nhiên' },
+        { value: 'Nhiều hộ đại gia đình', label: 'Không gian cộng cư' }
+      ],
+      introQuote:
+        'Ở vùng đồi cao đất đỏ Sóc Bom Bo, ngôi nhà dài không đứng trên chân cọc mà ôm sát lấy lòng đất mẹ — mái tranh rủ thấp che chở cả đại gia đình qua mùa gió chướng và giữ hơi ấm bếp lửa suốt đêm rừng.',
+      introParagraphs: [
+        'Khác với nhiều cư dân làm nhà sàn cao chân ở vùng trũng ngập nước, đồng bào X\'tiêng nhóm Bù Lơ sinh sống lâu đời trên các triền đồi cao đất đỏ bazan tại Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai) lại sáng tạo nên kiểu nhà dài nền đất trệt hoàn toàn không có chân sàn. Nền nhà được đầm phẳng từ đất đỏ bazan khô ráo, chắc khỏe, mát mẻ vào mùa nắng và giữ nhiệt ấm áp khi sương núi xuống thấp.',
+        'Nhìn từ xa, ngôi nhà dài X\'tiêng tựa như một sống núi thoai thoải ẩn mình dưới tán cây cổ thụ: hai mái lợp cỏ tranh và lá mây rừng dày dặn đổ dốc sâu gần sát mặt đất, vách đan nứa lồ ô thấp kín gió. Ngay chính giữa mặt mái trước nhô ra vòm cửa hình tam giác viền diềm tranh mộc mạc, mở lối bước thẳng từ sân cỏ trưng bày tượng gỗ dân gian và cối giã gạo vào không gian sinh hoạt đầm ấm của nhiều thế hệ.'
+      ],
+      soundLab: {
+        type: 'architecture',
+        title: 'Khám Phá Cấu Trúc: Kiến Trúc Nhà Dài Trệt Vùng Cao',
+        desc: 'Tìm hiểu bốn đặc trưng kiến trúc và tổ chức không gian làm nên bản sắc riêng của ngôi nhà dài không chân sàn tại Sóc Bom Bo.'
+      },
+      dioramaHotspots: [
+        {
+          id: 'mai-tranh-sat-dat',
+          label: '1',
+          pos3d: { x: -0.95, y: 0.95, z: 0.35 },
+          title: 'Mái Cỏ Tranh Dốc Sát Mặt Đất',
+          desc: 'Hai triền mái lợp cỏ tranh dày buông thấp gần chạm đất giúp cản gió lốc vùng cao, che mưa hắt và giữ nhiệt độ bên trong luôn dịu mát.'
+        },
+        {
+          id: 'nen-dat-khong-chan',
+          label: '2',
+          pos3d: { x: 1.15, y: 0.22, z: 0.48 },
+          title: 'Nền Đất Nện Không Chân Sàn',
+          desc: 'Do cư trú trên đồi cao thoát nước tốt, người X\'tiêng Bù Lơ dựng nhà thấp sát mặt đất, không làm sàn cọc, gắn kết trực tiếp với sân sinh hoạt.'
+        },
+        {
+          id: 'vom-cua-tam-giac',
+          label: '3',
+          pos3d: { x: 0, y: 0.72, z: 0.78 },
+          title: 'Vòm Cửa Tam Giác Chính Giữa',
+          desc: 'Mái hiên nhỏ hình chữ A nhô ra ở trung tâm mái trước với lớp diềm tranh rủ đặc trưng, mở lối đi sát đất vào thẳng gian khách và bếp chung.'
+        },
+        {
+          id: 'san-tuong-go-coi',
+          label: '4',
+          pos3d: { x: -0.55, y: 0.36, z: 1.38 },
+          title: 'Sân Tượng Gỗ & Cối Giã Gạo',
+          desc: 'Khoảng sân rộng trước hiên nhà quy tụ hàng tượng gỗ dân gian đẽo tay và cối chày gỗ — tâm điểm của lễ hội và những đêm giã gạo Sóc Bom Bo.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Thích ứng thông minh với địa hình đồi cao đất đỏ bazan',
+          text: 'Cư trú trên vùng đất cao ráo, ít ngập lụt nhưng có gió mùa mạnh và đêm lạnh, người X\'tiêng vùng cao chọn dựng nhà trệt sát mặt đất với mái tranh buông thấp để giữ ấm và vững chãi trước mưa rừng.'
+        },
+        {
+          era: 'Biểu tượng gắn kết đại gia đình nhiều thế hệ',
+          text: 'Mỗi khi trong gia tộc có thêm một cặp vợ chồng mới, ngôi nhà dài lại được nối dài thêm một gian và thắp thêm một bếp lửa riêng, trong khi lối đi giữa và hàng ché cổ vẫn thuộc không gian chung.'
+        },
+        {
+          era: 'Phục dựng nguyên bản hai ngôi nhà dài tại Khu bảo tồn Sóc Bom Bo',
+          text: 'Tại Khu bảo tồn Văn hóa Dân tộc S\'tiêng Sóc Bom Bo, những ngôi nhà dài truyền thống dài hàng chục mét cùng sân tượng gỗ dân gian được phục dựng chuẩn xác bởi chính bàn tay nghệ nhân bản địa.'
+        },
+        {
+          era: 'Không gian trải nghiệm văn hóa sống tại Xã Bom Bo, TP. Đồng Nai',
+          text: 'Ngày nay, dưới mái nhà dài mát rượi không bậc sàn, du khách và học sinh được trực tiếp bước vào xem gác bếp, hàng ché rượu cần, bộ cồng chiêng và lắng nghe câu chuyện đại ngàn.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Chọn thế đất đồi cao và đầm nền đất đỏ bazan',
+          desc: 'Già làng cùng gia tộc chọn thế đất bằng phẳng trên gò đồi cao, gần nguồn nước suối và thoáng hướng nắng sớm. Mặt đất được phát quang, san phẳng và đầm kỹ nhiều lớp đất đỏ bazan để nền nhà khô chắc quanh năm mà không cần kê sàn cọc.',
+          note: 'Tri thức bản địa: Nền đất đỏ đầm chặt vừa cách ẩm tự nhiên vừa giúp bước chân từ sân vào nhà liền mạch, gần gũi.',
+          image: 'public/images/soc-bom-bo-village.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Dựng khung cột gỗ rừng và buộc dây mây dẻo',
+          desc: 'Hệ cột cái, kèo và đòn tay được chọn từ gỗ rừng chịu lực tốt kết hợp tre lồ ô già. Theo lối mộc cổ truyền, các cấu kiện liên kết dẻo dai bằng ngàm khấc và dây mây rừng chẻ lạt buộc chặt thay cho đinh sắt.',
+          note: 'Kết cấu bền vững: Khung kèo chữ A mở rộng chân tạo dáng mái thoai thoải, phân tán lực gió đều xuống nền đất.',
+          image: 'public/images/nha-dai-bom-bo.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Đan vách nứa thấp và lợp mái cỏ tranh buông sát đất',
+          desc: 'Hai đầu hồi và phần vách thấp quanh nhà được đan phên lồ ô đập dập theo hoa văn mắt cáo khít khao. Hàng ngàn tấm tranh bện dày được lợp gối lớp từ chân mái lên nóc, buông rủ gần sát mặt đất và tạo vòm cửa tam giác ngay chính giữa mặt tiền.',
+          note: 'Dấu ấn nhận diện: Diềm cỏ tranh rủ dọc vòm cửa giữa và hai mái dài sát đất là nét kiến trúc không thể trộn lẫn của nhà dài X\'tiêng.',
+          image: 'public/images/gia-gao.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Đặt bếp lửa gia tộc, gác lúa và bài trí sân tượng gỗ',
+          desc: 'Bên trong nhà dài bố trí lối đi xuyên suốt, mỗi hộ nhỏ quây quần bên một bếp lửa có giàn gác hong lúa rẫy và bánh men lá; dọc vách xếp trang trọng hàng ché cổ và chiêng đồng. Ngoài sân trước dựng tượng gỗ dân gian và cối chày đón hội.',
+          note: 'Linh hồn ngôi nhà: Ngọn lửa hồng trên nền đất nhà dài không bao giờ tắt, sưởi ấm tình thân cộng đồng qua bao mùa rẫy.',
+          image: 'public/images/ruou-can.jpg'
+        }
+      ]
     }
   },
 
@@ -401,17 +514,18 @@ window.BOMBO_DATA = {
     {
       id: 'nha-dai-bep-lua',
       tag: 'Kiến trúc & Đời sống',
-      category: 'all',
+      category: 'nha-dai',
       date: 'Khu bảo tồn Sóc Bom Bo',
-      title: 'Toàn cảnh Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo hôm nay',
+      title: 'Vì sao nhà dài người X\'tiêng vùng cao Sóc Bom Bo nằm sát mặt đất, không có chân sàn?',
       excerpt:
-        'Tọa lạc tại thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai, khu bảo tồn lưu giữ trọn vẹn kiến trúc nhà dài, ché cổ, dàn cồng chiêng lớn và ký ức giã gạo nuôi quân.',
-      image: 'public/images/soc-bom-bo-village.jpg',
+        'Khám phá nét độc đáo của kiến trúc nhà dài trệt mái tranh buông sát đất — sự thích ứng tinh tế của người X\'tiêng Bù Lơ với vùng đồi cao đất đỏ bazan.',
+      image: 'public/images/nha-dai-bom-bo.jpg',
       quote:
-        'Bước qua cổng Khu bảo tồn Sóc Bom Bo là bước vào không gian của ký ức anh hùng, tiếng chiêng và lòng hiếu khách nồng hậu.',
+        '“Mái tranh buông thấp ôm lấy nền đất đỏ, che gió lạnh đại ngàn và giữ trọn hơi ấm bếp lửa đại gia đình.”',
       content: [
-        'Khu bảo tồn văn hóa dân tộc S\'tiêng Sóc Bom Bo (hiện thuộc thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai — trước đây thuộc huyện Bù Đăng, tỉnh Bình Phước) có diện tích hơn 100 ha nằm giữa màu xanh bạt ngàn của đại ngàn Đông Nam Bộ.',
-        'Nơi đây quy tụ hệ thống nhà dài truyền thống lợp mái tranh, khu trưng bày hiện vật cồng chiêng, đàn đá cổ, hàng ché rượu cần và sân tái hiện hoạt động giã gạo chày tay nuôi quân năm 1965. Không gian mở giữa thiên nhiên giúp du khách cảm nhận trọn vẹn nhịp sống văn hóa bản địa.'
+        'Khi nhắc đến kiến trúc Tây Nguyên và miền núi Đông Nam Bộ, nhiều người thường hình dung ngay những ngôi nhà sàn kê chân cọc cao. Thế nhưng tại Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai), ngôi nhà dài truyền thống của đồng bào X\'tiêng nhóm Bù Lơ lại là nhà trệt dựng thẳng trên mặt đất, hoàn toàn không có chân sàn.',
+        'Lý giải từ điều kiện tự nhiên và tập quán cư trú: người X\'tiêng Bù Lơ lập sóc trên những gò đồi cao đất đỏ bazan thoát nước rất nhanh, không bị ngập lụt mùa mưa nhưng lại chịu gió lốc mạnh và cái lạnh se sắt về đêm. Ngôi nhà thấp mặt đất với hai triền mái cỏ tranh dày dốc sâu gần chạm đất giúp cản gió lùa tối đa, giữ hơi ấm từ các bếp lửa lan tỏa khắp gian nhà.',
+        'Tại Khu bảo tồn Văn hóa Dân tộc S\'tiêng Sóc Bom Bo hôm nay, kiến trúc nhà dài nền đất trệt với vòm cửa tam giác chính giữa và hàng tượng gỗ dân gian trước sân được bảo tồn nguyên vẹn, trở thành điểm nhấn kiến trúc bản địa đầy cuốn hút.'
       ]
     },
     {
