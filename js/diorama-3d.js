@@ -6,6 +6,7 @@
      2. 'ruou-can'    — Ground-level longhouse yard, 3 glazed lathe wine jars, curved bamboo straws, hearth
      3. 'cong-chieng' — Thatched festival pavilion, carved rack with 6 metallic bronze gongs, campfire
      4. 'nha-dai'     — Traditional X'tiêng Bù Lơ ground-level longhouse (no stilts), low sweeping thatched roof, central triangular gabled entrance, courtyard folk statues & shade trees
+     5. 'dan-gui'     — X'tiêng bamboo basketry ("Tanh"): patterned Sah back-basket, half-woven gùi with fanning fresh lồ ô ribs, Khiêu belly-basket, green lồ ô culms & xà gạc knife
    Features: Procedural PBR textures, PCFSoftShadowMap, flickering firelight,
    smooth inertial Orbit drag + zoom, camera hotspot focus & live 3D pin projection.
    ========================================================================== */
@@ -229,6 +230,45 @@
           ctx.stroke();
         }
       }, 3, 3)
+    );
+  }
+
+  function texGuiPattern() {
+    return getCachedTexture('guipattern', () =>
+      makeCanvasTex(256, 256, (ctx, w, h) => {
+        // Warm smoked golden lồ ô bamboo twill background
+        ctx.fillStyle = '#CFA35E';
+        ctx.fillRect(0, 0, w, h);
+
+        const cell = 8;
+        for (let y = 0; y < h; y += cell) {
+          for (let x = 0; x < w; x += cell) {
+            const diag = ((x / cell) + (y / cell)) % 3;
+            ctx.fillStyle = diag === 0 ? '#E2BD7C' : diag === 1 ? '#C6954C' : '#AD7D39';
+            ctx.fillRect(x, y, cell - 1, cell - 1);
+          }
+        }
+
+        // Authentic X'tiêng black & forest-crimson geometric diamond bands (natural bark/mud dye)
+        [44, 174].forEach((bandY) => {
+          ctx.fillStyle = '#1D1716';
+          ctx.fillRect(0, bandY, w, 30);
+          ctx.fillStyle = '#9E1B24';
+          ctx.fillRect(0, bandY + 4, w, 4);
+          ctx.fillRect(0, bandY + 22, w, 4);
+
+          for (let x = 8; x < w; x += 16) {
+            ctx.fillStyle = '#F5E9D3';
+            ctx.beginPath();
+            ctx.moveTo(x, bandY + 9);
+            ctx.lineTo(x + 6, bandY + 15);
+            ctx.lineTo(x, bandY + 21);
+            ctx.lineTo(x - 6, bandY + 15);
+            ctx.closePath();
+            ctx.fill();
+          }
+        });
+      }, 2, 1)
     );
   }
 
@@ -837,6 +877,7 @@
       if (this.type === 'gia-gao') this._populateGiaGao();
       else if (this.type === 'ruou-can') this._populateRuouCan();
       else if (this.type === 'nha-dai') this._populateNhaDai();
+      else if (this.type === 'dan-gui') this._populateDanGui();
       else this._populateCongChieng();
     }
 
@@ -1297,6 +1338,248 @@
       };
     }
 
+    // -----------------------------------------------------------------------
+    // MODEL 5: NGHỀ ĐAN GÙI X'TIÊNG ("TANH" — LỒ Ô TƯƠI & DÂY MÂY RỪNG)
+    // -----------------------------------------------------------------------
+    _populateDanGui() {
+      // Ground-level X'tiêng longhouse in background
+      const house = buildXtiengGroundLonghouse({ compact: true });
+      house.position.set(0, 0, -1.02);
+      house.scale.setScalar(0.8);
+      this.pivot.add(house);
+
+      this.pivot.add(buildBananaPlant(-1.82, -0.35, 0.92));
+      this.pivot.add(buildGrassCluster(1.72, -0.32, 7));
+      this.pivot.add(buildGrassCluster(-1.55, 1.28, 6));
+
+      const guiMat = new THREE.MeshStandardMaterial({
+        map: texGuiPattern(),
+        roughness: 0.78,
+        side: THREE.DoubleSide
+      });
+      const bambooWeaveMat = new THREE.MeshStandardMaterial({
+        map: texBambooWeave(),
+        roughness: 0.85,
+        side: THREE.DoubleSide
+      });
+      const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x3d2312, roughness: 0.86 });
+      const rattanMat = new THREE.MeshStandardMaterial({ color: 0xc89648, roughness: 0.65 });
+      const darkRimMat = new THREE.MeshStandardMaterial({ color: 0x241917, roughness: 0.78 });
+
+      // Rectangular woven bamboo work mat spread on courtyard
+      const workMat = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.03, 1.48), bambooWeaveMat);
+      workMat.position.set(-0.08, 0.02, 0.68);
+      workMat.receiveShadow = true;
+      this.pivot.add(workMat);
+
+      // 1. HERO CENTERPIECE: Finished Tall Patterned X'tiêng Sah Back-Basket
+      const mainGui = new THREE.Group();
+      mainGui.position.set(-0.36, 0.035, 0.52);
+
+      // Square 4-footed hardwood & rattan base (đế gùi vuông 4 góc)
+      const baseBlock = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.42), darkWoodMat);
+      baseBlock.position.y = 0.065;
+      baseBlock.castShadow = true;
+      mainGui.add(baseBlock);
+
+      [
+        [-0.17, -0.17],
+        [0.17, -0.17],
+        [-0.17, 0.17],
+        [0.17, 0.17]
+      ].forEach(([fx, fz]) => {
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.06, 0.065), darkWoodMat);
+        foot.position.set(fx, 0.03, fz);
+        mainGui.add(foot);
+      });
+
+      // Flared open-top cylindrical-conical woven body (LatheGeometry)
+      const guiPts = [
+        new THREE.Vector2(0.19, 0.09),
+        new THREE.Vector2(0.22, 0.28),
+        new THREE.Vector2(0.26, 0.54),
+        new THREE.Vector2(0.32, 0.82),
+        new THREE.Vector2(0.36, 1.02)
+      ];
+      const guiBody = new THREE.Mesh(new THREE.LatheGeometry(guiPts, 32), guiMat);
+      guiBody.castShadow = true;
+      guiBody.receiveShadow = true;
+      mainGui.add(guiBody);
+
+      // Solid bottom floor inside basket + golden upland harvest grain inside
+      const innerBottom = new THREE.Mesh(new THREE.CircleGeometry(0.19, 20), bambooWeaveMat);
+      innerBottom.rotation.x = -Math.PI / 2;
+      innerBottom.position.y = 0.11;
+      mainGui.add(innerBottom);
+
+      const grainDome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.27, 16, 12),
+        new THREE.MeshStandardMaterial({ color: 0xeac46f, roughness: 0.9 })
+      );
+      grainDome.scale.set(1, 0.42, 1);
+      grainDome.position.y = 0.74;
+      mainGui.add(grainDome);
+
+      // Dark rattan-bound mouth rim + festive red/gold brocade yarn tufts (exact photo detail!)
+      const topRim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.026, 10, 32), darkRimMat);
+      topRim.rotation.x = Math.PI / 2;
+      topRim.position.y = 1.02;
+      mainGui.add(topRim);
+
+      const secondRim = new THREE.Mesh(new THREE.TorusGeometry(0.345, 0.014, 8, 32), rattanMat);
+      secondRim.rotation.x = Math.PI / 2;
+      secondRim.position.y = 0.97;
+      mainGui.add(secondRim);
+
+      const tasselColors = [0xc92a35, 0xe8b84b, 0xd94878];
+      for (let t = 0; t < 8; t++) {
+        const ang = (t / 8) * Math.PI * 2;
+        const tuft = new THREE.Mesh(
+          new THREE.SphereGeometry(0.024, 7, 7),
+          new THREE.MeshStandardMaterial({ color: tasselColors[t % tasselColors.length], roughness: 0.85 })
+        );
+        tuft.position.set(Math.cos(ang) * 0.375, 1.02, Math.sin(ang) * 0.375);
+        mainGui.add(tuft);
+      }
+
+      // Pair of braided rattan shoulder straps (đôi quai mây đeo vai)
+      [-0.13, 0.13].forEach((sx) => {
+        const strapCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(sx, 0.88, -0.29),
+          new THREE.Vector3(sx * 1.35, 0.68, -0.46),
+          new THREE.Vector3(sx * 1.32, 0.34, -0.42),
+          new THREE.Vector3(sx, 0.12, -0.2)
+        ]);
+        const strap = new THREE.Mesh(new THREE.TubeGeometry(strapCurve, 20, 0.018, 7, false), rattanMat);
+        strap.castShadow = true;
+        mainGui.add(strap);
+      });
+
+      this.pivot.add(mainGui);
+
+      // 2. HALF-WOVEN GÙI IN PROGRESS WITH FANNING FRESH LỒ Ô WARP RIBS (exact artisan detail!)
+      const halfGui = new THREE.Group();
+      halfGui.position.set(0.58, 0.32, 0.68);
+      halfGui.rotation.z = -0.38;
+      halfGui.rotation.x = 0.22;
+
+      const halfPts = [
+        new THREE.Vector2(0.02, 0.0),
+        new THREE.Vector2(0.17, 0.02),
+        new THREE.Vector2(0.2, 0.18),
+        new THREE.Vector2(0.25, 0.42)
+      ];
+      const halfBody = new THREE.Mesh(new THREE.LatheGeometry(halfPts, 28), guiMat);
+      halfBody.castShadow = true;
+      halfGui.add(halfBody);
+
+      // 28 radiating untrimmed fresh ivory-gold lồ ô warp splints fanning out from the half-woven rim!
+      const freshSplintMat = new THREE.MeshStandardMaterial({ color: 0xe8cf8e, roughness: 0.68 });
+      const ribCount = 28;
+      for (let r = 0; r < ribCount; r++) {
+        const a = (r / ribCount) * Math.PI * 2;
+        const ribPivot = new THREE.Group();
+        ribPivot.position.set(Math.cos(a) * 0.245, 0.41, Math.sin(a) * 0.245);
+        ribPivot.rotation.y = -a;
+        ribPivot.rotation.z = -0.32; // flare outward like a sunburst fan
+        const splint = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.38, 0.016), freshSplintMat);
+        splint.position.y = 0.18;
+        splint.castShadow = true;
+        ribPivot.add(splint);
+        halfGui.add(ribPivot);
+      }
+
+      this.pivot.add(halfGui);
+      this.animRefs.weavingGui = halfGui;
+
+      // 3. SMALL KHIÊU BELLY-BASKET (Gùi nhỏ đeo bụng mùa tuốt lúa) on left
+      const khieu = new THREE.Group();
+      khieu.position.set(-1.02, 0.035, 0.94);
+      const khieuPts = [
+        new THREE.Vector2(0.11, 0.02),
+        new THREE.Vector2(0.16, 0.16),
+        new THREE.Vector2(0.19, 0.34),
+        new THREE.Vector2(0.17, 0.46)
+      ];
+      const khieuBody = new THREE.Mesh(new THREE.LatheGeometry(khieuPts, 22), bambooWeaveMat);
+      khieuBody.castShadow = true;
+      khieu.add(khieuBody);
+      const khieuRim = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.016, 8, 22), darkRimMat);
+      khieuRim.rotation.x = Math.PI / 2;
+      khieuRim.position.y = 0.46;
+      khieu.add(khieuRim);
+      this.pivot.add(khieu);
+
+      // 4. FRESH GREEN LỒ Ô CULMS (2 năm tuổi), SPLIT NAN BUNDLE & CURVED XÀ GẠC KNIFE
+      const greenLoOMat = new THREE.MeshStandardMaterial({ color: 0x678d37, roughness: 0.58 });
+      const nodeRingMat = new THREE.MeshStandardMaterial({ color: 0x4b6b24, roughness: 0.72 });
+      [
+        [0.06, 0.055, 1.32, 0.08],
+        [0.12, 0.05, 1.43, -0.05]
+      ].forEach(([lx, ly, lz, rotY]) => {
+        const culm = new THREE.Group();
+        culm.position.set(lx, ly, lz);
+        culm.rotation.y = rotY;
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.048, 1.42, 12), greenLoOMat);
+        tube.rotation.z = Math.PI / 2;
+        tube.castShadow = true;
+        culm.add(tube);
+        [-0.45, 0, 0.45].forEach((nx) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.007, 6, 14), nodeRingMat);
+          ring.rotation.y = Math.PI / 2;
+          ring.position.x = nx;
+          culm.add(ring);
+        });
+        this.pivot.add(culm);
+      });
+
+      // Coiled rattan ring & shaved bamboo strips beside mat
+      const rattanCoil = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.028, 8, 24), rattanMat);
+      rattanCoil.rotation.x = Math.PI / 2;
+      rattanCoil.position.set(-0.68, 0.06, 1.24);
+      rattanCoil.castShadow = true;
+      this.pivot.add(rattanCoil);
+
+      // Traditional X'tiêng curved Xà Gạc bush knife (long wooden haft + curved steel blade)
+      const xaGac = new THREE.Group();
+      xaGac.position.set(0.84, 0.055, 1.12);
+      xaGac.rotation.y = -0.58;
+      const haft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.46, 8), darkWoodMat);
+      haft.rotation.z = Math.PI / 2;
+      haft.castShadow = true;
+      xaGac.add(haft);
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.01, 0.055),
+        new THREE.MeshStandardMaterial({ color: 0xcfd6dc, metalness: 0.78, roughness: 0.28 })
+      );
+      blade.position.set(0.34, 0, 0.02);
+      blade.rotation.y = 0.22;
+      blade.castShadow = true;
+      xaGac.add(blade);
+      this.pivot.add(xaGac);
+
+      // 5. Warm smoking hearth on right foreground (hong khói bếp chống mối mọt)
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x564e48, roughness: 0.9 });
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.085, 0), stoneMat);
+        st.position.set(1.24 + Math.cos(a) * 0.22, 0.055, 1.02 + Math.sin(a) * 0.22);
+        this.pivot.add(st);
+      }
+      const fl = buildFireFlame(0.88);
+      fl.position.set(1.24, 0.06, 1.02);
+      this.pivot.add(fl);
+      this.animRefs.flames = [fl];
+      this.fireLight.position.set(1.24, 0.48, 1.02);
+
+      this.hotspotCoords = {
+        'than-gui-hoa-van': new THREE.Vector3(-0.36, 0.78, 0.52),
+        'nan-lo-o-tuoi': new THREE.Vector3(0.58, 0.62, 0.68),
+        'de-go-quai-may': new THREE.Vector3(-1.02, 0.36, 0.94),
+        'xa-gac-gac-bep': new THREE.Vector3(1.24, 0.58, 0.98)
+      };
+    }
+
     _bindEvents() {
       this._onResize = () => {
         if (!this.canvas.parentElement) return;
@@ -1409,7 +1692,8 @@
 
       this.pivot.rotation.y = this.rotY;
       const dist = (this.baseDist || 6.2) * this.zoom;
-      const lookY = this.type === 'nha-dai' && this.hotspots.length ? 0.28 : 0.62;
+      const lookY =
+        (this.type === 'nha-dai' || this.type === 'dan-gui') && this.hotspots.length ? 0.32 : 0.62;
       this.camera.position.set(0, 0.72 + Math.sin(this.rotX) * dist * 0.85, Math.cos(this.rotX) * dist);
       this.camera.lookAt(0, lookY, 0);
 
@@ -1427,6 +1711,10 @@
           g.rotation.x = Math.sin(this.time * 1.9 + idx * 0.7) * 0.035 + Math.sin(this.time * 24) * imp;
           if (imp > 0.002) g.userData.impulse = imp * 0.92;
         });
+      }
+
+      if (this.animRefs.weavingGui) {
+        this.animRefs.weavingGui.rotation.y = Math.sin(this.time * 1.4) * 0.22;
       }
 
       if (this.animRefs.flames) {

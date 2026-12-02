@@ -3,11 +3,12 @@
    Theme: Di Sản Văn Hóa Dân Tộc X'tiêng — Sóc Bom Bo, Thành phố Đồng Nai
    Routes:
      #home
-     #villages                (Câu Chuyện — /villages collage + stats + 4 heritage cards)
+     #villages                (Câu Chuyện — /villages collage + stats + 5 heritage cards)
      #villages/gia-gao        (Detail page — split hero + stacked red 3D card)
      #villages/ruou-can
      #villages/cong-chieng
      #villages/nha-dai        (Nhà dài X'tiêng — ground-level, no stilts 3D diorama)
+     #villages/dan-gui        (Nghề đan gùi X'tiêng — fresh lồ ô basketry 3D diorama)
      #gioi-thieu              (Về chúng tôi — crimson hero + 5-strip + 5 core values)
      #bai-viet                (Tư liệu văn hóa — filterable stories + modal)
    Zero commerce, zero login, purely non-commercial cultural showcase.
@@ -51,7 +52,8 @@
       DATA.heritages['gia-gao'],
       DATA.heritages['ruou-can'],
       DATA.heritages['cong-chieng'],
-      DATA.heritages['nha-dai']
+      DATA.heritages['nha-dai'],
+      DATA.heritages['dan-gui']
     ];
   }
 
@@ -118,6 +120,7 @@
     const ruouCan = DATA.heritages['ruou-can'];
     const congChieng = DATA.heritages['cong-chieng'];
     const nhaDai = DATA.heritages['nha-dai'];
+    const danGui = DATA.heritages['dan-gui'];
     const featuredStories = DATA.stories.slice(0, 3);
 
     appMain.innerHTML = `
@@ -134,7 +137,7 @@
                 <div class="hero-v1-meta">📍 Thôn Bom Bo · Xã Bom Bo · Thành phố Đồng Nai</div>
                 <h1 class="hero-v1-headline">Tinh hoa X'tiêng Bom Bo, trải nghiệm văn hóa số.</h1>
                 <p class="hero-v1-lead">
-                  Không gian giới thiệu bốn di sản đặc sắc của đồng bào dân tộc X'tiêng qua ảnh tư liệu thật, mô hình tiểu cảnh 3D tương tác (nhà dài trệt sát mặt đất, giã gạo, rượu cần, cồng chiêng) và phòng âm thanh truyền thống.
+                  Không gian giới thiệu năm di sản đặc sắc của đồng bào dân tộc X'tiêng qua ảnh tư liệu thật, mô hình tiểu cảnh 3D tương tác (đan gùi, nhà dài trệt sát đất, giã gạo, rượu cần, cồng chiêng) và phòng âm thanh truyền thống.
                 </p>
               </div>
               <div class="hero-v1-actions">
@@ -187,6 +190,15 @@
                   <div class="mosaic-tile-rule"></div>
                 </div>
               </a>
+
+              <a href="#villages/dan-gui" class="mosaic-tile mosaic-tile--wide reveal">
+                <img src="${danGui.heroImage}" alt="${danGui.name}" />
+                <div class="mosaic-tile-label">
+                  NGHỀ ĐAN GÙI X'TIÊNG
+                  <span class="mosaic-tile-sub">Di sản văn hóa phi vật thể quốc gia · Lồ ô tươi &amp; dây mây</span>
+                  <div class="mosaic-tile-rule"></div>
+                </div>
+              </a>
             </div>
           </div>
         </section>
@@ -231,7 +243,7 @@
                 <div class="metric-cell-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
-                <div class="metric-cell-num">04</div>
+                <div class="metric-cell-num">05</div>
                 <div class="metric-cell-label">Di sản X'tiêng tiêu biểu</div>
               </div>
               <div>
@@ -266,15 +278,16 @@
               <div class="chapter-eyebrow" style="color: var(--crimson);">TIỂU CẢNH 3D WEBGL TƯƠNG TÁC</div>
               <h2 class="display-heading-coral">Xoay Ngắm Tiểu Cảnh Sóc Bom Bo 360°</h2>
               <div class="home-3d-tabs" role="tablist">
-                <button type="button" class="home-3d-tab is-active" data-home3d="nha-dai">Nhà dài X'tiêng</button>
+                <button type="button" class="home-3d-tab is-active" data-home3d="dan-gui">Đan gùi X'tiêng</button>
+                <button type="button" class="home-3d-tab" data-home3d="nha-dai">Nhà dài X'tiêng</button>
                 <button type="button" class="home-3d-tab" data-home3d="gia-gao">Giã gạo chày tay</button>
                 <button type="button" class="home-3d-tab" data-home3d="ruou-can">Rượu cần Bom Bo</button>
                 <button type="button" class="home-3d-tab" data-home3d="cong-chieng">Cồng chiêng X'tiêng</button>
               </div>
               <p class="home-3d-caption" id="home3DCaption">
-                Kiến trúc nhà dài nền đất trệt (không có chân sàn) đặc trưng của người X'tiêng vùng cao Sóc Bom Bo — mái cỏ tranh buông sát mặt đất, vòm cửa tam giác chính giữa và hàng tượng gỗ dân gian trước sân.
+                Tiểu cảnh nghề đan gùi ("Tanh") của người X'tiêng: chiếc gùi hoa văn Sah hoàn chỉnh, gùi đang đan xoè nan lồ ô tươi 2 năm tuổi, gùi nhỏ Khiêu, dao xà gạc và bếp củi hong khói.
               </p>
-              <a href="#villages/nha-dai" class="btn-pill-crimson" id="home3DLink">Xem chi tiết &amp; Khám phá kiến trúc →</a>
+              <a href="#villages/dan-gui" class="btn-pill-crimson" id="home3DLink">Xem chi tiết &amp; Khám phá nghề đan →</a>
             </div>
 
             <div class="diorama-stage-box reveal" style="height: 390px; box-shadow: 0 12px 32px rgba(44, 33, 29, 0.08);">
@@ -334,12 +347,14 @@
       </div>
     `;
 
-    // Boot Interactive Three.js 3D preview on homepage with 4-pillar switcher
-    let currentHome3D = 'nha-dai';
+    // Boot Interactive Three.js 3D preview on homepage with 5-pillar switcher
+    let currentHome3D = 'dan-gui';
     const homeCanvas = document.getElementById('homeDioramaCanvas');
     const homeCaption = document.getElementById('home3DCaption');
     const homeLink = document.getElementById('home3DLink');
     const homeCaptions = {
+      'dan-gui':
+        'Tiểu cảnh nghề đan gùi ("Tanh") của người X\'tiêng: chiếc gùi hoa văn Sah hoàn chỉnh, gùi đang đan xoè nan lồ ô tươi 2 năm tuổi, gùi nhỏ Khiêu, dao xà gạc và bếp củi hong khói.',
       'nha-dai':
         'Kiến trúc nhà dài nền đất trệt (không có chân sàn) đặc trưng của người X\'tiêng vùng cao Sóc Bom Bo — mái cỏ tranh buông sát mặt đất, vòm cửa tam giác chính giữa và hàng tượng gỗ dân gian trước sân.',
       'gia-gao':
@@ -363,11 +378,15 @@
       if (homeLink) {
         homeLink.setAttribute('href', `#villages/${kind}`);
         homeLink.textContent =
-          kind === 'nha-dai' ? 'Xem chi tiết & Khám phá kiến trúc →' : 'Xem chi tiết & Nghe âm thanh →';
+          kind === 'nha-dai'
+            ? 'Xem chi tiết & Khám phá kiến trúc →'
+            : kind === 'dan-gui'
+              ? 'Xem chi tiết & Khám phá nghề đan →'
+              : 'Xem chi tiết & Nghe âm thanh →';
       }
     }
 
-    mountHomeDiorama('nha-dai');
+    mountHomeDiorama('dan-gui');
 
     appMain.querySelectorAll('.home-3d-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -420,6 +439,7 @@
             <img src="public/images/cong-chieng.jpg" alt="" />
             <img src="public/images/ruou-can.jpg" alt="" />
             <img src="public/images/nha-dai-bom-bo.jpg" alt="" />
+            <img src="public/images/dan-gui.jpg" alt="" />
           </div>
           <div class="villages-collage-fade"></div>
           <h1 class="villages-collage-title">Câu Chuyện<br />Sóc Bom Bo</h1>
@@ -430,7 +450,7 @@
           <div class="container">
             <div class="villages-stats-grid">
               <div>
-                <div class="vstat-num">4</div>
+                <div class="vstat-num">5</div>
                 <div class="vstat-label">DI SẢN X'TIÊNG</div>
               </div>
               <div>
@@ -515,7 +535,9 @@
                         ? '♪ Nghe nhịp chày Bom Bo'
                         : item.id === 'nha-dai'
                           ? '✦ Khám phá cấu trúc nhà dài trệt'
-                          : '✦ Khám phá nghi thức mời cần'
+                          : item.id === 'dan-gui'
+                            ? '✦ Khám phá bí quyết đan lồ ô tươi'
+                            : '✦ Khám phá nghi thức mời cần'
                   }
                 </a>
               </div>
@@ -800,6 +822,26 @@
       `;
     }
 
+    if (item.soundLab.type === 'basketry') {
+      return `
+        <div class="sound-lab-top">
+          <div>
+            <h3>${item.soundLab.title}</h3>
+            <p>${item.soundLab.desc}</p>
+          </div>
+        </div>
+        <div class="ritual-tabs">
+          <button type="button" class="ritual-tab-btn is-active" data-basket="0"><small>Tri thức 01</small><strong>Đan lồ ô tươi 2 năm tuổi</strong></button>
+          <button type="button" class="ritual-tab-btn" data-basket="1"><small>Tri thức 02</small><strong>Gùi Sah &amp; gùi lớn Xá</strong></button>
+          <button type="button" class="ritual-tab-btn" data-basket="2"><small>Tri thức 03</small><strong>Gùi nhỏ Khiêu đeo bụng</strong></button>
+          <button type="button" class="ritual-tab-btn" data-basket="3"><small>Tri thức 04</small><strong>Nhuộm nan &amp; hong khói bếp</strong></button>
+        </div>
+        <div class="ritual-detail-box" id="basketDetailPanel">
+          Khác với lối phơi khô tre nứa trước khi đan, nghệ nhân X'tiêng chọn cây lồ ô thẳng khoảng 2 năm tuổi, cạo vỏ, chuốt nan trơn nhẵn và đan ngay lúc còn tươi để sợi nan dẻo dai, bẻ góc đáy vuông không gãy và không bị co ngót về sau.
+        </div>
+      `;
+    }
+
     return `
       <div class="sound-lab-top">
         <div>
@@ -892,6 +934,22 @@
           if (panel) panel.textContent = archTexts[idx];
         });
       });
+    } else if (item.soundLab.type === 'basketry') {
+      const basketTexts = [
+        'Khác với lối phơi khô tre nứa trước khi đan, nghệ nhân X\'tiêng chọn cây lồ ô thẳng khoảng 2 năm tuổi, cạo vỏ, chuốt nan trơn nhẵn và đan ngay lúc còn tươi để sợi nan dẻo dai, bẻ góc đáy vuông không gãy và không bị co ngót về sau.',
+        'Trong đời sống X\'tiêng, "Sah" là chiếc gùi đeo vai thông dụng hằng ngày có điểm hoa văn tinh tế; còn "Xá" là loại gùi khổ lớn chắc khỏe chuyên dùng để gùi lúa từ chòi rẫy về kho sau mùa thu hoạch.',
+        '"Khiêu" là chiếc gùi nhỏ xinh thiết kế đeo ngay trước bụng trong mùa lúa chín: khi bàn tay tuốt từng bông lúa rẫy trên nương, hạt lúa rơi thẳng vào Khiêu trước khi trút đầy sang gùi Xá lớn.',
+        'Để tạo hoa văn đen – đỏ bền màu, nghệ nhân ngâm nan với bùn non, lá và vỏ cây rừng. Gùi đan xong được treo trên gác bếp củi nhà dài cho khói hun vàng óng, vừa rút ẩm đều vừa chống mối mọt hàng chục năm.'
+      ];
+      const panel = document.getElementById('basketDetailPanel');
+      const btns = document.querySelectorAll('[data-basket]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.getAttribute('data-basket'));
+          btns.forEach((x) => x.classList.toggle('is-active', x === b));
+          if (panel) panel.textContent = basketTexts[idx];
+        });
+      });
     } else {
       const texts = [
         'Già làng hoặc chủ nhà long trọng tháo lớp lá bịt, khấn cảm tạ thần linh (Yàng) đã ban cho mùa lúa rẫy bội thu, cầu chúc sức khỏe và bình an cho buôn sóc cùng các vị khách quý.',
@@ -930,7 +988,7 @@
 
             <div class="about-stat-table">
               <div class="about-stat-row">
-                <div class="about-stat-val">4</div>
+                <div class="about-stat-val">5</div>
                 <div class="about-stat-lbl">DI SẢN X'TIÊNG</div>
               </div>
               <div class="about-stat-row">
@@ -955,7 +1013,7 @@
               <div class="chapter-eyebrow">SỨ MỆNH BẢO TỒN</div>
               <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa Trong Nhịp Sống Mới</h2>
               <p>
-                Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa bản địa quý báu: kiến trúc nhà dài nền đất trệt không chân sàn, nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
+                Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa bản địa quý báu: nghề đan gùi lồ ô tươi, kiến trúc nhà dài nền đất trệt không chân sàn, nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
               </p>
               <p>
                 Trang web tái hiện các di sản này theo phong cách kể chuyện trực quan, gần gũi và hấp dẫn với nhịp sống đương đại — hoàn toàn chỉ phục vụ mục đích giới thiệu, học tập và lan tỏa văn hóa.
@@ -983,8 +1041,8 @@
             <figcaption>Nhà dài trệt X'tiêng</figcaption>
           </figure>
           <figure class="about-5strip-tile">
-            <img src="public/images/vong-xoang.jpg" alt="Lễ hội Sóc Bom Bo" loading="lazy" />
-            <figcaption>Lễ hội Sóc Bom Bo</figcaption>
+            <img src="public/images/dan-gui.jpg" alt="Nghề đan gùi X'tiêng" loading="lazy" />
+            <figcaption>Nghề đan gùi X'tiêng</figcaption>
           </figure>
         </section>
 
@@ -1037,6 +1095,7 @@
   function renderArticles() {
     const cats = [
       { id: 'all', label: 'Tất cả tư liệu' },
+      { id: 'dan-gui', label: 'Đan gùi X\'tiêng' },
       { id: 'nha-dai', label: 'Nhà dài X\'tiêng' },
       { id: 'gia-gao', label: 'Giã gạo chày tay' },
       { id: 'ruou-can', label: 'Rượu cần Bom Bo' },

@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATA: DI SẢN VĂN HÓA DÂN TỘC X'TIÊNG TẠI SÓC BOM BO (THÀNH PHỐ ĐỒNG NAI)
-   Chủ đề: Giã gạo chày tay · Rượu cần · Cồng chiêng · Nhà dài X'tiêng (Phi thương mại)
+   Chủ đề: Giã gạo · Rượu cần · Cồng chiêng · Nhà dài · Đan gùi X'tiêng (Phi thương mại)
    100% ảnh tư liệu thực tế + minh họa di sản Sóc Bom Bo
    ========================================================================== */
 
@@ -456,6 +456,119 @@ window.BOMBO_DATA = {
           image: 'public/images/ruou-can.jpg'
         }
       ]
+    },
+
+    'dan-gui': {
+      id: 'dan-gui',
+      name: 'Nghề Đan Gùi X\'tiêng',
+      upperTitle: 'NGHỀ ĐAN GÙI X\'TIÊNG',
+      badge: 'Di sản văn hóa phi vật thể quốc gia',
+      subtitle: 'Từ ngọn lồ ô tươi đại ngàn đến chiếc gùi hoa văn bền bỉ theo chân người lên rẫy',
+      shortDesc:
+        'Nghệ thuật đan gùi thủ công (tiếng X\'tiêng gọi là "Tanh") từ cây lồ ô tươi 2 năm tuổi, dây mây rừng và màu nhuộm vỏ cây tự nhiên — được Bộ Văn hóa, Thể thao và Du lịch ghi danh Di sản văn hóa phi vật thể quốc gia.',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Di sản văn hóa phi vật thể quốc gia',
+      heroImage: 'public/images/dan-gui.jpg',
+      heroCaption: 'Nghệ nhân đồng bào S\'tiêng (X\'tiêng) tỉ mỉ đan gùi từ nan lồ ô tươi cùng thế hệ con cháu bên chiếc gùi hoa văn truyền thống.',
+      specs: [
+        { value: 'Di sản cấp Quốc gia', label: 'Quyết định 479/QĐ-BVHTTDL' },
+        { value: 'Lồ ô tươi 2 năm tuổi', label: 'Bí quyết nguyên liệu' },
+        { value: 'Dao xà gạc & Dây mây', label: 'Công cụ & phụ liệu' },
+        { value: 'Sah · Xá · Khiêu', label: 'Các dòng gùi đặc trưng' }
+      ],
+      introQuote:
+        'Chiếc gùi trên lưng người X\'tiêng không chỉ chở hạt lúa rẫy, bắp nương hay củi rừng về nhà dài — từng mắt nan lồ ô đan khít còn chở theo cả sự nhẫn nại, tài hoa và hồn cốt của đại ngàn.',
+      introParagraphs: [
+        'Trong đời sống nương rẫy trên vùng đồi dốc Sóc Bom Bo (nay thuộc xã Bom Bo, Thành phố Đồng Nai), chiếc gùi đeo vai là người bạn đồng hành gắn bó suốt vòng đời mỗi người dân X\'tiêng, giúp đôi tay rảnh rang cầm dao xà gạc mở lối hay tuốt lúa trên nương. Hoạt động đan gùi — tiếng bản địa gọi là "Tanh" — đã được Bộ Văn hóa, Thể thao và Du lịch chính thức đưa vào Danh mục Di sản văn hóa phi vật thể quốc gia (Quyết định số 479/QĐ-BVHTTDL).',
+        'Điểm độc đáo bậc nhất trong kỹ thuật đan gùi của người X\'tiêng là chuốt nan và đan ngay khi cây lồ ô khoảng hai năm tuổi còn tươi xanh, thay vì phơi khô trước như nhiều nơi khác. Nhờ chọn lồ ô thẳng lóng, cạo tinh vỏ xanh, vót nan đều tăm tắp kết hợp nhuộm màu đen – đỏ tự nhiên từ lá, vỏ cây rừng và hong khói trên gác bếp nhà dài sau khi hoàn thiện, chiếc gùi X\'tiêng vừa dẻo chắc, không co ngót, vừa bền đẹp hàng chục năm.'
+      ],
+      soundLab: {
+        type: 'basketry',
+        title: 'Khám Phá Tri Thức: Kỹ Nghệ Đan Lồ Ô Tươi & Các Loại Gùi',
+        desc: 'Tìm hiểu bốn nét tinh hoa làm nên giá trị Di sản văn hóa phi vật thể quốc gia của nghề đan gùi người X\'tiêng.'
+      },
+      dioramaHotspots: [
+        {
+          id: 'than-gui-hoa-van',
+          label: '1',
+          pos3d: { x: -0.34, y: 0.62, z: 0.58 },
+          title: 'Chiếc Gùi Hoa Văn Hoàn Chỉnh (Sah)',
+          desc: 'Thân gùi thon dưới, loe dần lên miệng; đan cài các dải nan nhuộm đen – đỏ từ vỏ cây rừng thành hoa văn kỷ hà tinh xảo, miệng cạp vành mây chắc chắn.'
+        },
+        {
+          id: 'nan-lo-o-tuoi',
+          label: '2',
+          pos3d: { x: 0.58, y: 0.55, z: 0.72 },
+          title: 'Gùi Đang Đan Xoè Nan Lồ Ô Tươi',
+          desc: 'Nghệ nhân đan từ đáy vuông trước rồi dựng hàng chục nan dọc xoè tròn như cánh quạt, luồn nan ngang khi lồ ô còn tươi dẻo để mắt đan khít đều.'
+        },
+        {
+          id: 'de-go-quai-may',
+          label: '3',
+          pos3d: { x: -0.98, y: 0.28, z: 0.96 },
+          title: 'Gùi Nhỏ Khiêu & Đế Vuông Bền Chắc',
+          desc: 'Bên cạnh gùi lớn Xá chở lúa, người X\'tiêng còn đan gùi nhỏ Khiêu đeo trước bụng khi tuốt lúa rẫy; chân đế vuông 4 góc giúp gùi đứng vững trên đồi dốc.'
+        },
+        {
+          id: 'xa-gac-gac-bep',
+          label: '4',
+          pos3d: { x: 0.15, y: 0.18, z: 1.32 },
+          title: 'Ống Lồ Ô, Dao Xà Gạc & Khói Bếp',
+          desc: 'Dao xà gạc và dao vót sắc bén dùng chẻ lồ ô 2 năm tuổi; gùi đan xong được hong khói bếp lửa nhà dài để lên màu vàng nâu bóng và chống mối mọt.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Tri thức sinh tồn gắn liền địa hình đồi núi dốc',
+          text: 'Từ xa xưa, để di chuyển linh hoạt qua suối sâu và sườn đồi đất đỏ, các nghệ nhân nam giới người X\'tiêng đã chế tác nhiều dáng gùi chuyên biệt như Sah (gùi hằng ngày), Xá (gùi lớn đựng lúa), Khiêu (gùi nhỏ đeo bụng mùa gặt) và Dung (gùi đan thưa đựng củi, bắp).'
+        },
+        {
+          era: 'Thước đo sự khéo léo và trưởng thành trong gia tộc',
+          text: 'Trong truyền thống người X\'tiêng, các chàng trai từ 13–15 tuổi đã được ông và cha truyền dạy cách nhìn lóng lồ ô, cầm dao vót nan bên bếp lửa để tự đan những chiếc gùi bền đẹp tặng mẹ, tặng vợ.'
+        },
+        {
+          era: 'Tháng 3/2023 — Ghi danh Di sản văn hóa phi vật thể quốc gia',
+          text: 'Theo Quyết định số 479/QĐ-BVHTTDL ngày 06/03/2023 của Bộ Văn hóa, Thể thao và Du lịch, "Nghề đan gùi của người S\'tiêng" chính thức trở thành Di sản văn hóa phi vật thể quốc gia.'
+        },
+        {
+          era: 'Giữ lửa nghề đan lát tại Sóc Bom Bo, Thành phố Đồng Nai',
+          text: 'Tại Khu bảo tồn Sóc Bom Bo và các thôn sóc thuộc xã Bom Bo, Thành phố Đồng Nai, hình ảnh nghệ nhân lớn tuổi kiên trì chuốt nan, dạy lớp trẻ đan gùi đang tiếp nối sức sống bền bỉ cho di sản.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Vào rừng chọn lồ ô bánh tẻ 2 năm tuổi và dây mây',
+          desc: 'Nghệ nhân mang dao xà gạc vào rừng tìm những cây lồ ô thẳng tắp, lóng dài, độ tuổi khoảng 2 năm (không quá non để khỏi giòn gãy, không quá già để giữ độ dẻo) cùng những sợi dây mây rừng dẻo bền.',
+          note: 'Bí quyết riêng có: Lồ ô được cạo lớp phấn vỏ ngoài và chẻ chuốt nan đan ngay lúc còn tươi xanh để sợi nan mềm mượt nhất.',
+          image: 'public/images/hai-la-men.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Vót nan đều tay và nhuộm màu tự nhiên từ cây rừng',
+          desc: 'Từng ống lồ ô được chẻ nhỏ, dùng dao vót thật trơn nhẵn hai mặt để khi đeo không xước áo hay đau vai. Một phần nan được ngâm bùn non, lá rừng hoặc vỏ cây tạo sắc đen huyền và đỏ sẫm để điểm dải hoa văn.',
+          note: 'Độ chính xác thủ công: Hàng trăm sợi nan dọc và nan ngang được vót đồng đều chỉ bằng cảm nhận tinh tế của đôi bàn tay.',
+          image: 'public/images/dan-gui.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Đan mê đáy vuông, dựng nan dọc và cài hoa văn thân gùi',
+          desc: 'Người thợ bắt đầu đan phần đáy trước theo lối nong mốt, nong hai hoặc nong ba thật khít, gia cố khung đế 4 góc rồi bẻ gập các nan trụ dựng đứng xoè tròn để đan vòng lên miệng, khéo léo cài nan màu thành dải hoa văn kỷ hà.',
+          note: 'Kỹ thuật cạp vành: Miệng gùi và đôi quai đeo được bện thắt nút mây rừng cực kỳ chắc chắn để chịu tải nặng đường xa.',
+          image: 'public/images/chung-nhan-dan-gui.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Hong khói gác bếp nhà dài chống mối mọt bền lâu',
+          desc: 'Chiếc gùi đan từ lồ ô tươi sau khi hoàn thiện được đặt lên giàn gác bếp củi trong nhà dài vài tuần. Hơi ấm và lớp bồ hóng mỏng từ khói bếp giúp sợi nan rút ẩm từ từ, không co ngót, ngả màu vàng hổ phách óng ả và không bao giờ bị mối mọt.',
+          note: 'Vòng đời gắn bó: Một chiếc gùi hong khói bếp kỹ có thể bền bỉ theo chân chủ nhân qua hàng chục mùa lúa rẫy.',
+          image: 'public/images/nha-dai-bom-bo.jpg'
+        }
+      ]
     }
   },
 
@@ -558,6 +671,23 @@ window.BOMBO_DATA = {
       content: [
         'Trong nhịp sống hiện đại, việc giới thiệu di sản văn hóa dân tộc thiểu số không chỉ dừng lại ở các trang sách tĩnh. Bằng cách kết hợp ảnh tư liệu thực tế, mô hình 3D xoay tương tác và phòng mô phỏng âm thanh cồng chiêng — nhịp chày giã gạo, những giá trị truyền thống của Sóc Bom Bo trở nên sống động và dễ tiếp cận hơn.',
         'Mỗi lượt chạm để lắng nghe tiếng chiêng bằng hay xoay ngắm cấu tạo chiếc ché rượu cần đều là một nhịp cầu nuôi dưỡng niềm tự hào về bản sắc văn hóa Việt Nam.'
+      ]
+    },
+    {
+      id: 'di-san-dan-gui-lo-o-tuoi',
+      tag: 'Di sản Quốc gia',
+      category: 'dan-gui',
+      date: 'Nghề thủ công X\'tiêng',
+      title: 'Độc đáo kỹ thuật đan gùi bằng lồ ô tươi của đồng bào X\'tiêng vùng Sóc Bom Bo',
+      excerpt:
+        'Vì sao người X\'tiêng không phơi khô tre nứa trước khi đan mà chuốt nan lồ ô tươi đan ngay, rồi mới hong khói bếp nhà dài để chiếc gùi bền hàng chục năm?',
+      image: 'public/images/dan-gui.jpg',
+      quote:
+        '“Lồ ô hai năm tuổi còn ngậm sương rừng thì sợi nan mới biết nghe lời đôi bàn tay người thợ.”',
+      content: [
+        'Nghề đan gùi của người S\'tiêng (X\'tiêng) — được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định số 479/QĐ-BVHTTDL — ẩn chứa một bí quyết kỹ thuật rất riêng: chọn cây lồ ô bánh tẻ khoảng 2 năm tuổi, lóng dài thẳng và tiến hành chẻ nan, chuốt mỏng rồi đan ngay khi còn tươi.',
+        'Khi còn tươi, thớ sợi lồ ô có độ đàn hồi cao, dễ uốn vuông góc ở phần đáy gùi và siết chặt mắt đan mà không bị tước gãy. Sau khi cạp vành mây và bện quai hoàn chỉnh, chiếc gùi mới được treo lên gác bếp củi nhà dài.',
+        'Hơi nóng dịu cùng khói bếp thấm sâu vào từng thớ lồ ô giúp gùi khô đều mà không co ngót hay biến dạng, đồng thời phủ lớp màu nâu vàng ấm áp chống mối mọt tự nhiên suốt nhiều năm lên nương rẫy.'
       ]
     }
   ],
