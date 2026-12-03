@@ -1,6 +1,6 @@
 /* ==========================================================================
    DATA: DI SẢN VĂN HÓA DÂN TỘC X'TIÊNG TẠI SÓC BOM BO (THÀNH PHỐ ĐỒNG NAI)
-   Chủ đề: Giã gạo · Rượu cần · Cồng chiêng · Nhà dài · Đan gùi X'tiêng (Phi thương mại)
+   Chủ đề: Giã gạo · Rượu cần · Cồng chiêng · Nhà dài · Đan gùi · Dệt thổ cẩm X'tiêng (Phi thương mại)
    100% ảnh tư liệu thực tế + minh họa di sản Sóc Bom Bo
    ========================================================================== */
 
@@ -569,6 +569,119 @@ window.BOMBO_DATA = {
           image: 'public/images/nha-dai-bom-bo.jpg'
         }
       ]
+    },
+
+    'det-tho-cam': {
+      id: 'det-tho-cam',
+      name: 'Nghề Dệt Thổ Cẩm X\'tiêng',
+      upperTitle: 'DỆT THỔ CẨM X\'TIÊNG',
+      badge: 'Di sản văn hóa phi vật thể quốc gia',
+      subtitle: 'Nhịp khung cửi lưng và đôi tay tài hoa dệt nên hồn sắc đại ngàn trên từng sợi vải',
+      shortDesc:
+        'Nghệ thuật dệt thổ cẩm thủ công bằng khung cửi buộc lưng của phụ nữ X\'tiêng từ sợi bông nhuộm lá, vỏ cây rừng với bảng màu chàm đen – đỏ – xanh lục – trắng — được ghi danh Di sản văn hóa phi vật thể quốc gia (Quyết định 375/QĐ-BVHTTDL).',
+      location: 'Xã Bom Bo, Thành phố Đồng Nai',
+      eraTag: 'Quyết định 375/QĐ-BVHTTDL (2024)',
+      heroImage: 'public/images/det-tho-cam.jpg',
+      heroCaption: 'Nghệ nhân nữ X\'tiêng thao tác khung cửi buộc lưng dệt tấm thổ cẩm truyền thống bên giàn váy áo dệt tay.',
+      specs: [
+        { value: 'Di sản cấp Quốc gia', label: 'Quyết định 375/QĐ-BVHTTDL' },
+        { value: 'Khung cửi lưng truyền thống', label: 'Kỹ thuật giữ căng bằng chân' },
+        { value: 'Sợi bông & Màu lá rừng', label: 'Chất liệu & nhuộm tự nhiên' },
+        { value: 'Chàm đen · Đỏ · Xanh lục', label: 'Bảng màu đặc trưng X\'tiêng' }
+      ],
+      introQuote:
+        'Ngồi trên chiếc chiếu mộc bên hiên nhà dài, người phụ nữ X\'tiêng dùng chính tấm lưng và đôi bàn chân mình làm khung giữ sợi — mỗi đường con thoi đi qua là một nét ký ức của núi rừng đan vào tấm thổ cẩm.',
+      introParagraphs: [
+        'Cùng với nghề đan gùi của nam giới, nghề dệt thổ cẩm truyền thống của phụ nữ X\'tiêng (S\'tiêng) là mạch nguồn sáng tạo song hành giữ gìn bản sắc cộng đồng tại Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai). Ngày 21/02/2024, Bộ Văn hóa, Thể thao và Du lịch đã ban hành Quyết định số 375/QĐ-BVHTTDL đưa "Nghề dệt thổ cẩm của người S\'tiêng" vào Danh mục Di sản văn hóa phi vật thể quốc gia.',
+        'Điểm đặc biệt nhất tạo nên sức hấp dẫn của thổ cẩm X\'tiêng nằm ở chiếc khung cửi lưng (khung cửi hở không giá cố định). Một đầu khung buộc dây vòng qua eo lưng người dệt, đầu kia đạp căng bằng đôi bàn chân trần để tự điều chỉnh lực kéo của hàng trăm sợi dọc. Phối hợp nhịp nhàng cùng thanh go tách sợi, thanh đập gỗ và con thoi, nghệ nhân cài từng hoa văn hình thoi, sóng nước, cây cối và hoa rừng bằng màu chàm đen, đỏ thắm, xanh lục, trắng và vàng rực.'
+      ],
+      soundLab: {
+        type: 'weaving',
+        title: 'Khám Phá Kỹ Nghệ: Khung Cửi Lưng & Hoa Văn Thổ Cẩm',
+        desc: 'Tìm hiểu bốn giá trị cốt lõi làm nên sức sống của Di sản văn hóa phi vật thể quốc gia Nghề dệt thổ cẩm người X\'tiêng.'
+      },
+      dioramaHotspots: [
+        {
+          id: 'khung-cui-lung',
+          label: '1',
+          pos3d: { x: -0.32, y: 0.54, z: 0.78 },
+          title: 'Khung Cửi Lưng Buộc Eo & Giữ Bằng Chân',
+          desc: 'Cấu trúc khung dệt cơ động gồm trục cuốn vải buộc dây đai vào lưng người dệt và cặp trục giữ căng sợi dọc đạp bằng hai bàn chân.'
+        },
+        {
+          id: 'go-det-con-thoi',
+          label: '2',
+          pos3d: { x: 0.32, y: 0.56, z: 0.72 },
+          title: 'Thanh Go Tách Sợi, Thanh Đập & Con Thoi',
+          desc: 'Đôi tay nghệ nhân luân phiên nâng thanh go tách sợi dọc, phóng con thoi chỉ màu qua miệng vải rồi kéo thanh đập gỗ dập khít từng hàng hoa văn.'
+        },
+        {
+          id: 'gia-treo-tho-cam',
+          label: '3',
+          pos3d: { x: -1.22, y: 1.12, z: 0.18 },
+          title: 'Giá Treo Tấm Thổ Cẩm & Tua Rua Đỏ',
+          desc: 'Những tấm khố, váy quấn, áo chui đầu và khăn choàng thổ cẩm hoàn thiện với dải tua rua dài kết hạt đỏ – đen mang đậm sắc màu lễ hội.'
+        },
+        {
+          id: 'cuon-chi-nhuom',
+          label: '4',
+          pos3d: { x: 1.18, y: 0.54, z: 0.74 },
+          title: 'Rổ Cuộn Chỉ Nhuộm Màu Tự Nhiên',
+          desc: 'Các cuộn sợi bông được nhuộm từ vỏ cây, lá rừng và rễ cây cho sắc đen chàm sâu, đỏ gạch, xanh lá và vàng nghệ bền màu theo năm tháng.'
+        }
+      ],
+      timeline: [
+        {
+          era: 'Nghề gia truyền gắn bó với nếp sống bên bếp lửa nhà dài',
+          text: 'Từ thuở trồng bông trên nương rẫy, phụ nữ X\'tiêng đã tự bật bông, xe sợi, nhuộm màu từ thảo mộc đại ngàn và dệt nên trang phục cho cả gia đình.'
+        },
+        {
+          era: 'Thước đo tài hoa của người phụ nữ & sính lễ trọng đại',
+          text: 'Trong văn hóa X\'tiêng, tấm thổ cẩm dệt tay tỉ mỉ vừa thể hiện sự khéo léo, nhẫn nại của cô gái trước tuổi lập gia đình, vừa là lễ vật quý giá trong cưới hỏi và nghi lễ cộng đồng.'
+        },
+        {
+          era: 'Ngày 21/02/2024 — Ghi danh Di sản văn hóa phi vật thể quốc gia',
+          text: 'Bộ Văn hóa, Thể thao và Du lịch ban hành Quyết định số 375/QĐ-BVHTTDL công nhận "Nghề dệt thổ cẩm của người S\'tiêng" là Di sản văn hóa phi vật thể quốc gia.'
+        },
+        {
+          era: 'Lan tỏa sắc màu thổ cẩm tại Xã Bom Bo, Thành phố Đồng Nai',
+          text: 'Các tổ hợp tác dệt thổ cẩm và không gian trình diễn khung cửi lưng tại Sóc Bom Bo tiếp tục truyền nghề cho lớp trẻ, đưa váy áo, khăn choàng truyền thống hòa nhịp đời sống mới.'
+        }
+      ],
+      steps: [
+        {
+          num: '01',
+          label: 'BƯỚC 1',
+          title: 'Chuẩn bị sợi bông và nhuộm màu lá rừng, vỏ cây',
+          desc: 'Sợi bông sau khi se mảnh được ngâm nấu cùng các loại lá, rễ và vỏ cây rừng để tạo màu tự nhiên: sắc đen huyền từ lá chàm và bùn, đỏ thắm từ vỏ cây, xanh lục và vàng tươi từ thảo mộc bản địa.',
+          note: 'Màu sắc nguyên bản: Sợi nhuộm tự nhiên càng giặt phơi nhiều càng dịu đằm, không phai nhòa và mang mùi hương gỗ rừng thoang thoảng.',
+          image: 'public/images/hoa-van-tho-cam.jpg'
+        },
+        {
+          num: '02',
+          label: 'BƯỚC 2',
+          title: 'Giăng sợi dọc lên khung cửi lưng và giữ căng bằng chân',
+          desc: 'Nghệ nhân sắp xếp hàng trăm sợi chỉ dọc theo đúng trình tự bảng màu nền và đường biên, luồn qua trục gỗ đầu và trục cuốn ngực. Khi ngồi dệt, đai lưng giữ một đầu khung còn hai bàn chân đạp chắc trục kia để điều tiết độ căng.',
+          note: 'Kỹ thuật phối hợp: Chỉ cần ngả nhẹ lưng hoặc duỗi bàn chân là toàn bộ giàn sợi căng đều theo ý muốn.',
+          image: 'public/images/det-tho-cam.jpg'
+        },
+        {
+          num: '03',
+          label: 'BƯỚC 3',
+          title: 'Gảy que nhấc hoa văn, phóng con thoi và dập thanh gỗ',
+          desc: 'Bằng đôi tay khéo léo, nghệ nhân dùng que tre nhỏ nhấc từng nhóm sợi dọc để cài chỉ màu tạo họa tiết hình thoi, đường zích-zắc và sóng núi, luồn con thoi qua rồi kéo thanh đập gỗ phẳng dập mạnh cho mặt vải khít dày.',
+          note: 'Độ tỉ mỉ bậc thầy: Không dùng bản vẽ giấy — toàn bộ bố cục hoa văn kỷ hà được ghi nhớ và đếm sợi bằng kinh nghiệm.',
+          image: 'public/images/det-hoa-van-tho-cam.jpg'
+        },
+        {
+          num: '04',
+          label: 'BƯỚC 4',
+          title: 'Hoàn thiện trang phục váy áo, khăn choàng và tua rua',
+          desc: 'Tấm thổ cẩm sau khi dệt xong được cắt khâu thành váy quấn dài, áo chui đầu, khố, túi đeo và khăn choàng trang trí tua rua hoặc hạt cườm rực rỡ — sẵn sàng cho lễ hội Mừng Lúa Mới và diễn tấu cồng chiêng Sóc Bom Bo.',
+          note: 'Dấu ấn bản sắc: Khoác lên mình bộ thổ cẩm dệt tay là khoác lên niềm tự hào truyền đời của đồng bào X\'tiêng.',
+          image: 'public/images/trang-phuc-tho-cam.jpg'
+        }
+      ]
     }
   },
 
@@ -688,6 +801,23 @@ window.BOMBO_DATA = {
         'Nghề đan gùi của người S\'tiêng (X\'tiêng) — được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định số 479/QĐ-BVHTTDL — ẩn chứa một bí quyết kỹ thuật rất riêng: chọn cây lồ ô bánh tẻ khoảng 2 năm tuổi, lóng dài thẳng và tiến hành chẻ nan, chuốt mỏng rồi đan ngay khi còn tươi.',
         'Khi còn tươi, thớ sợi lồ ô có độ đàn hồi cao, dễ uốn vuông góc ở phần đáy gùi và siết chặt mắt đan mà không bị tước gãy. Sau khi cạp vành mây và bện quai hoàn chỉnh, chiếc gùi mới được treo lên gác bếp củi nhà dài.',
         'Hơi nóng dịu cùng khói bếp thấm sâu vào từng thớ lồ ô giúp gùi khô đều mà không co ngót hay biến dạng, đồng thời phủ lớp màu nâu vàng ấm áp chống mối mọt tự nhiên suốt nhiều năm lên nương rẫy.'
+      ]
+    },
+    {
+      id: 'khung-cui-lung-tho-cam',
+      tag: 'Di sản Quốc gia',
+      category: 'det-tho-cam',
+      date: 'Nghệ nhân dệt xã Bom Bo',
+      title: 'Nghệ thuật dệt thổ cẩm bằng khung cửi lưng của phụ nữ X\'tiêng Sóc Bom Bo',
+      excerpt:
+        'Không cần khung gỗ cồng kềnh, chiếc khung cửi buộc lưng linh hoạt cùng kỹ thuật gảy hoa văn bằng que tre đã làm nên Di sản văn hóa phi vật thể quốc gia.',
+      image: 'public/images/det-tho-cam.jpg',
+      quote:
+        '“Tấm lưng giữ nhịp căng, đôi chân nâng giàn sợi, còn đôi tay kể chuyện núi rừng bằng từng hàng hoa văn thổ cẩm.”',
+      content: [
+        'Khác với khung cửi đứng thường thấy ở vùng đồng bằng, người phụ nữ X\'tiêng tại Sóc Bom Bo (xã Bom Bo, Thành phố Đồng Nai) sử dụng khung cửi buộc lưng — loại khung dệt truyền thống nhỏ gọn có thể trải chiếu dệt ngay trước hiên nhà dài.',
+        'Trong suốt buổi dệt, lực kéo của lưng và đôi bàn chân trần giúp mặt sợi luôn căng phẳng, để đôi tay tự do nhấc từng sợi màu với que tre và gõ nhịp thanh đập gỗ đều đặn. Mỗi tấm vải hoàn thiện mất hàng tuần đến hàng tháng trời kiên nhẫn.',
+        'Được công nhận là Di sản văn hóa phi vật thể quốc gia theo Quyết định 375/QĐ-BVHTTDL ngày 21/02/2024, nghề dệt thổ cẩm X\'tiêng ngày nay tiếp tục rực rỡ trong trang phục lễ hội và các sản phẩm văn hóa tại Sóc Bom Bo.'
       ]
     }
   ],

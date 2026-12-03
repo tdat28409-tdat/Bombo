@@ -1023,7 +1023,7 @@ button {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 
 .villages-collage-bg img {
@@ -1087,18 +1087,9 @@ button {
 
 .villages-3-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 26px;
   margin-top: 38px;
-}
-
-.villages-3-grid > .village-card {
-  grid-column: span 2;
-}
-
-.villages-3-grid > .village-card:nth-child(4),
-.villages-3-grid > .village-card:nth-child(5) {
-  grid-column: span 3;
 }
 
 .village-card {
@@ -1799,10 +1790,10 @@ button {
 
 .other-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 390px));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 960px;
+  margin: 0 auto 30px;
   gap: 20px;
-  margin-bottom: 30px;
 }
 
 .other-card {
@@ -2277,12 +2268,6 @@ button {
   .stories-grid,
   .testimonials-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .villages-3-grid > .village-card,
-  .villages-3-grid > .village-card:nth-child(4),
-  .villages-3-grid > .village-card:nth-child(5) {
-    grid-column: auto;
   }
 
   .metrics-4-grid,
