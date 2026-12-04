@@ -155,7 +155,6 @@
         <section class="diorama-showcase-sec">
           <div class="container">
             <div class="showcase-header reveal">
-              <div class="eyebrow-center">KHÔNG GIAN VĂN HÓA THU NHỎ</div>
               <h2 class="display-heading-coral">Không Gian Di Sản Dân Tộc S'tiêng</h2>
               <div class="tiny-rule"></div>
             </div>
@@ -287,7 +286,6 @@
         <section class="home-3d-sec">
           <div class="container home-3d-grid">
             <div class="reveal">
-              <div class="chapter-eyebrow" style="color: var(--crimson);">TIỂU CẢNH 3D WEBGL TƯƠNG TÁC</div>
               <h2 class="display-heading-coral">Xoay Ngắm Tiểu Cảnh Sóc Bom Bo 360°</h2>
               <div class="home-3d-tabs" role="tablist">
                 <button type="button" class="home-3d-tab is-active" data-home3d="det-tho-cam">Dệt thổ cẩm S'tiêng</button>
@@ -317,7 +315,6 @@
         <section class="stories-sec">
           <div class="container">
             <div class="showcase-header reveal">
-              <div class="eyebrow-center">TƯ LIỆU &amp; CÂU CHUYỆN</div>
               <h2 class="display-heading-coral">Nhịp Sống &amp; Ký Ức Sóc Bom Bo</h2>
               <div class="tiny-rule"></div>
             </div>
@@ -332,7 +329,6 @@
         <section class="testimonials-sec">
           <div class="container">
             <div class="showcase-header reveal">
-              <div class="eyebrow-center">CỘNG ĐỒNG CHIA SẺ</div>
               <h2 class="display-heading-coral">Cảm Nhận Thực Tế</h2>
               <div class="tiny-rule"></div>
             </div>
@@ -487,7 +483,6 @@
         <section class="villages-cards-sec">
           <div class="container">
             <div class="showcase-header reveal">
-              <div class="eyebrow-center">KHÁM PHÁ</div>
               <h2 class="display-heading-coral">Các Di Sản Tiêu Biểu</h2>
               <div class="tiny-rule"></div>
             </div>
@@ -540,7 +535,6 @@
         <section class="detail-split-hero">
           <div class="container detail-split-grid">
             <div>
-              <div class="detail-left-eyebrow">${item.badge}</div>
               <h1 class="detail-left-title">${item.name}</h1>
               <p class="detail-left-sub">${item.subtitle}</p>
               <div class="tiny-rule tiny-rule--left"></div>
@@ -622,7 +616,6 @@
         <section class="detail-intro-sec">
           <div class="container">
             <div class="editorial-col reveal">
-              <div class="chapter-eyebrow">1 · GIỚI THIỆU CHUNG</div>
               <h2 class="display-heading-coral">Đôi Nét Về Di Sản</h2>
               <div class="tiny-rule tiny-rule--left"></div>
 
@@ -644,7 +637,6 @@
         <section class="detail-history-sec">
           <div class="container">
             <div class="editorial-col reveal">
-              <div class="chapter-eyebrow">2 · LỊCH SỬ HÌNH THÀNH VÀ PHÁT TRIỂN</div>
               <h2 class="display-heading-coral">Hành Trình Qua Thời Gian</h2>
               <div class="tiny-rule tiny-rule--left"></div>
 
@@ -669,7 +661,6 @@
         <section class="detail-steps-sec">
           <div class="container">
             <div class="editorial-col reveal" style="max-width: 960px;">
-              <div class="chapter-eyebrow">3 · NGHỆ THUẬT &amp; KỸ NĂNG BẢN ĐỊA</div>
               <h2 class="display-heading-coral">Quy Trình Thực Hành Truyền Thống</h2>
               <div class="tiny-rule tiny-rule--left"></div>
             </div>
@@ -1035,7 +1026,6 @@
         <section class="about-hero-crimson">
           <div class="container about-hero-grid">
             <div>
-              <div class="about-eyebrow">— VỀ CHÚNG TÔI</div>
               <h1 class="display-heading-white">Nghề Xưa Nét Mới<br />Sóc Bom Bo</h1>
               <p class="about-hero-desc">
                 Không gian giới thiệu di sản văn hóa dân tộc S'tiêng tại thôn Bom Bo, xã Bom Bo, Thành phố Đồng Nai (trước đây thuộc huyện Bù Đăng, tỉnh Bình Phước) — kết hợp tư liệu ảnh thực tế, mô hình 3D xoay tương tác và âm thanh truyền thống để đưa văn hóa bản địa đến gần hơn với cộng đồng hoàn toàn phi thương mại.
@@ -1066,7 +1056,6 @@
               <img src="public/images/soc-bom-bo-village.jpg" alt="Khu bảo tồn văn hóa dân tộc S'tiêng Sóc Bom Bo" />
             </div>
             <div class="about-mission-body">
-              <div class="chapter-eyebrow">SỨ MỆNH BẢO TỒN</div>
               <h2 class="display-heading-coral">Gìn Giữ Hồn Xưa Trong Nhịp Sống Mới</h2>
               <p>
                 Sóc Bom Bo không chỉ nổi tiếng qua khúc ca lịch sử "Tiếng chày trên Sóc Bom Bo" mà còn là nơi lưu giữ những giá trị văn hóa bản địa quý báu: nghề dệt thổ cẩm khung cửi lưng, nghề đan gùi lồ ô tươi, kiến trúc nhà dài nền đất trệt không chân sàn, nghề giã gạo chày tay, nghệ thuật ủ rượu cần men lá Đ'rắp S'lung và không gian diễn tấu bộ 6 chiêng bằng.
@@ -1105,7 +1094,6 @@
         <!-- Exact Horizontal Numbered Core Values Rows on Crimson (t_09.2 & t_10.2!) -->
         <section class="core-values-crimson">
           <div class="container">
-            <div class="cv-eyebrow">CORE VALUES</div>
             <h2 class="display-heading-white">Giá Trị Cốt Lõi</h2>
 
             <div class="cv-list">
@@ -1167,7 +1155,6 @@
       <div class="view-enter">
         <section class="stories-sec" style="padding-top: 56px; min-height: 70vh;">
           <div class="container">
-            <div class="eyebrow-center" style="text-align:left;">TẠP CHÍ &amp; TƯ LIỆU DI SẢN</div>
             <h1 class="display-heading-coral">Câu Chuyện Văn Hóa Sóc Bom Bo</h1>
             <div class="tiny-rule tiny-rule--left"></div>
 
