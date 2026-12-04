@@ -2,12 +2,12 @@
    THREE.JS WEBGL PBR MINIATURE ARCHITECTURAL DIORAMA ENGINE
    Hand-crafted textured miniature Sóc Bom Bo dioramas matching the visual
    richness of the reference video's thatched village 3D models:
-     1. 'gia-gao'     — X'tiêng ground-level longhouse, mortar, animated pestles, bamboo torches
+     1. 'gia-gao'     — S'tiêng ground-level longhouse, mortar, animated pestles, bamboo torches
      2. 'ruou-can'    — Ground-level longhouse yard, 3 glazed lathe wine jars, curved bamboo straws, hearth
      3. 'cong-chieng' — Thatched festival pavilion, carved rack with 6 metallic bronze gongs, campfire
-     4. 'nha-dai'     — Traditional X'tiêng Bù Lơ ground-level longhouse (no stilts), low sweeping thatched roof, central triangular gabled entrance, courtyard folk statues & shade trees
-     5. 'dan-gui'     — X'tiêng bamboo basketry ("Tanh"): patterned Sah back-basket, half-woven gùi with fanning fresh lồ ô ribs, Khiêu belly-basket, green lồ ô culms & xà gạc knife
-     6. 'det-tho-cam' — X'tiêng backstrap loom brocade weaving: waist-belted & foot-tensioned loom, animated shuttle & beater, hanging fringed brocade rack, natural dye yarn basket
+     4. 'nha-dai'     — Traditional S'tiêng Bù Lơ ground-level longhouse (no stilts), low sweeping thatched roof, central triangular gabled entrance, courtyard folk statues & shade trees
+     5. 'dan-gui'     — S'tiêng bamboo basketry ("Tanh"): patterned Sah back-basket, half-woven gùi with fanning fresh lồ ô ribs, Khiêu belly-basket, green lồ ô culms & xà gạc knife
+     6. 'det-tho-cam' — S'tiêng backstrap loom brocade weaving: waist-belted & foot-tensioned loom, animated shuttle & beater, hanging fringed brocade rack, natural dye yarn basket
    Features: Procedural PBR textures, PCFSoftShadowMap, flickering firelight,
    smooth inertial Orbit drag + zoom, camera hotspot focus & live 3D pin projection.
    ========================================================================== */
@@ -106,7 +106,7 @@
   function texThoCam() {
     return getCachedTexture('thocam', () =>
       makeCanvasTex(256, 256, (ctx, w, h) => {
-        // Authentic X'tiêng dark indigo/black, crimson red, white & gold diamond brocade
+        // Authentic S'tiêng dark indigo/black, crimson red, white & gold diamond brocade
         ctx.fillStyle = '#1B1618';
         ctx.fillRect(0, 0, w, h);
         // Horizontal crimson bands
@@ -250,7 +250,7 @@
           }
         }
 
-        // Authentic X'tiêng black & forest-crimson geometric diamond bands (natural bark/mud dye)
+        // Authentic S'tiêng black & forest-crimson geometric diamond bands (natural bark/mud dye)
         [44, 174].forEach((bandY) => {
           ctx.fillStyle = '#1D1716';
           ctx.fillRect(0, bandY, w, 30);
@@ -276,7 +276,7 @@
   function texThoCamRich() {
     return getCachedTexture('thocamrich', () =>
       makeCanvasTex(256, 256, (ctx, w, h) => {
-        // Rich X'tiêng brocade palette: deep indigo-black, forest emerald green, crimson, white & gold
+        // Rich S'tiêng brocade palette: deep indigo-black, forest emerald green, crimson, white & gold
         ctx.fillStyle = '#171416';
         ctx.fillRect(0, 0, w, h);
 
@@ -442,7 +442,7 @@
     return g;
   }
 
-  // Authentic X'tiêng Bù Lơ Ground-Level Longhouse (Nhà dài trệt sát mặt đất, KHÔNG có chân sàn)
+  // Authentic S'tiêng Bù Lơ Ground-Level Longhouse (Nhà dài trệt sát mặt đất, KHÔNG có chân sàn)
   function buildXtiengGroundLonghouse(opts = {}) {
     const compact = Boolean(opts.compact);
     const house = new THREE.Group();
@@ -670,7 +670,7 @@
     });
     house.add(dormerGroup);
 
-    // 6. Low under-eave rustic bamboo fence / bench & X'tiêng thổ cẩm accent
+    // 6. Low under-eave rustic bamboo fence / bench & S'tiêng thổ cẩm accent
     if (!compact) {
       [-1.32, 1.32].forEach((bx) => {
         const bench = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.04, 0.22), woodMat);
@@ -695,7 +695,7 @@
         house.add(xBar1, xBar2);
       }
     } else {
-      // Draped X'tiêng thổ cẩm brocade cloth beside doorway for compact background scenes
+      // Draped S'tiêng thổ cẩm brocade cloth beside doorway for compact background scenes
       const cloth = new THREE.Mesh(
         new THREE.BoxGeometry(0.46, 0.34, 0.03),
         new THREE.MeshStandardMaterial({ map: texThoCam(), roughness: 0.85 })
@@ -784,7 +784,7 @@
     body.castShadow = true;
     g.add(body);
 
-    // Carved head + traditional X'tiêng headwrap crown
+    // Carved head + traditional S'tiêng headwrap crown
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), carvedOak);
     head.scale.set(0.92, 1.15, 0.95);
     head.position.y = 0.6;
@@ -934,7 +934,7 @@
     // MODEL 1: GIÃ GẠO CHÀY TAY SÓC BOM BO
     // -----------------------------------------------------------------------
     _populateGiaGao() {
-      // Ground-level X'tiêng longhouse in back (no stilts)
+      // Ground-level S'tiêng longhouse in back (no stilts)
       const house = buildXtiengGroundLonghouse({ compact: true });
       house.position.set(0, 0, -0.82);
       house.scale.setScalar(0.84);
@@ -1043,10 +1043,10 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODEL 2: RƯỢU CẦN X'TIÊNG (Đ'RẮP S'LUNG)
+    // MODEL 2: RƯỢU CẦN S'TIÊNG (Đ'RẮP S'LUNG)
     // -----------------------------------------------------------------------
     _populateRuouCan() {
-      // Back ground-level X'tiêng longhouse wall & low thatched eaves
+      // Back ground-level S'tiêng longhouse wall & low thatched eaves
       const house = buildXtiengGroundLonghouse({ compact: true });
       house.position.set(0, 0, -1.04);
       house.scale.setScalar(0.8);
@@ -1177,7 +1177,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODEL 3: CỒNG CHIÊNG X'TIÊNG (BỘ 6 CHIÊNG BẰNG)
+    // MODEL 3: CỒNG CHIÊNG S'TIÊNG (BỘ 6 CHIÊNG BẰNG)
     // -----------------------------------------------------------------------
     _populateCongChieng() {
       const woodMat = new THREE.MeshStandardMaterial({ map: texWood(), roughness: 0.78 });
@@ -1234,7 +1234,7 @@
       bar.castShadow = true;
       pav.add(bar);
 
-      // Draped X'tiêng thổ cẩm sash on right post
+      // Draped S'tiêng thổ cẩm sash on right post
       const sash = new THREE.Mesh(
         new THREE.BoxGeometry(0.24, 1.05, 0.04),
         new THREE.MeshStandardMaterial({ map: texThoCam(), roughness: 0.85 })
@@ -1307,7 +1307,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODEL 4: NHÀ DÀI X'TIÊNG BÙ LƠ (NHÀ THẤP MẶT ĐẤT, KHÔNG CÓ CHÂN)
+    // MODEL 4: NHÀ DÀI S'TIÊNG BÙ LƠ (NHÀ THẤP MẶT ĐẤT, KHÔNG CÓ CHÂN)
     // -----------------------------------------------------------------------
     _populateNhaDai() {
       // Lush green park lawn across foreground courtyard (matching Khu bảo tồn Sóc Bom Bo photo!)
@@ -1321,7 +1321,7 @@
       lawn.receiveShadow = true;
       this.pivot.add(lawn);
 
-      // Full-length X'tiêng ground-level longhouse (no stilts, low sweeping thatched roof, central A-gable)
+      // Full-length S'tiêng ground-level longhouse (no stilts, low sweeping thatched roof, central A-gable)
       const house = buildXtiengGroundLonghouse({ compact: false });
       house.position.set(0, 0, -0.38);
       this.pivot.add(house);
@@ -1342,7 +1342,7 @@
       this.pivot.add(buildGrassCluster(-1.55, 1.72, 7));
       this.pivot.add(buildGrassCluster(1.62, 1.65, 7));
 
-      // Row of carved X'tiêng wooden folk statues & rustic wooden log mortars in courtyard (exact photo detail!)
+      // Row of carved S'tiêng wooden folk statues & rustic wooden log mortars in courtyard (exact photo detail!)
       this.pivot.add(buildFolkWoodStatue(-0.48, 1.48, 0.35, true));
       this.pivot.add(buildFolkWoodStatue(0.46, 1.52, -0.38, true));
       this.pivot.add(buildFolkWoodStatue(0.92, 1.38, -0.55, false));
@@ -1388,10 +1388,10 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODEL 5: NGHỀ ĐAN GÙI X'TIÊNG ("TANH" — LỒ Ô TƯƠI & DÂY MÂY RỪNG)
+    // MODEL 5: NGHỀ ĐAN GÙI S'TIÊNG ("TANH" — LỒ Ô TƯƠI & DÂY MÂY RỪNG)
     // -----------------------------------------------------------------------
     _populateDanGui() {
-      // Ground-level X'tiêng longhouse in background
+      // Ground-level S'tiêng longhouse in background
       const house = buildXtiengGroundLonghouse({ compact: true });
       house.position.set(0, 0, -1.02);
       house.scale.setScalar(0.8);
@@ -1421,7 +1421,7 @@
       workMat.receiveShadow = true;
       this.pivot.add(workMat);
 
-      // 1. HERO CENTERPIECE: Finished Tall Patterned X'tiêng Sah Back-Basket
+      // 1. HERO CENTERPIECE: Finished Tall Patterned S'tiêng Sah Back-Basket
       const mainGui = new THREE.Group();
       mainGui.position.set(-0.36, 0.035, 0.52);
 
@@ -1589,7 +1589,7 @@
       rattanCoil.castShadow = true;
       this.pivot.add(rattanCoil);
 
-      // Traditional X'tiêng curved Xà Gạc bush knife (long wooden haft + curved steel blade)
+      // Traditional S'tiêng curved Xà Gạc bush knife (long wooden haft + curved steel blade)
       const xaGac = new THREE.Group();
       xaGac.position.set(0.84, 0.055, 1.12);
       xaGac.rotation.y = -0.58;
@@ -1630,10 +1630,10 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODEL 6: NGHỀ DỆT THỔ CẨM X'TIÊNG (KHUNG CỬI LƯNG & HOA VĂN KỶ HÀ)
+    // MODEL 6: NGHỀ DỆT THỔ CẨM S'TIÊNG (KHUNG CỬI LƯNG & HOA VĂN KỶ HÀ)
     // -----------------------------------------------------------------------
     _populateDetThoCam() {
-      // Ground-level X'tiêng longhouse in background
+      // Ground-level S'tiêng longhouse in background
       const house = buildXtiengGroundLonghouse({ compact: true });
       house.position.set(0, 0, -1.04);
       house.scale.setScalar(0.8);
@@ -1667,7 +1667,7 @@
       loomMat.receiveShadow = true;
       this.pivot.add(loomMat);
 
-      // 1. HERO CENTERPIECE: X'tiêng Backstrap Loom (Khung cửi buộc lưng & giữ căng bằng chân)
+      // 1. HERO CENTERPIECE: S'tiêng Backstrap Loom (Khung cửi buộc lưng & giữ căng bằng chân)
       const loom = new THREE.Group();
       loom.position.set(0.05, 0.04, 0.72);
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    1:1 REPLICA DESIGN SYSTEM — "NGHỀ XƯA NÉT MỚI" STYLE
-   Adapted for: Di Sản Văn Hóa Dân Tộc X'tiêng — Sóc Bom Bo (TP. Đồng Nai)
+   Adapted for: Di Sản Văn Hóa Dân Tộc S'tiêng — Sóc Bom Bo (TP. Đồng Nai)
    Zero commerce, zero login, pure cultural showcase & interactive 3D/audio.
    ========================================================================== */
 
@@ -457,7 +457,7 @@ button {
 
 /* ==========================================================================
    PAGE 1: TRANG CHỦ — FULL UNCROPPED PANORAMIC ARTWORK HERO + EDITORIAL BAR
-   Preserves 100% of user's "Nghề Xưa Nét Mới" X'tiêng illustration cleanly
+   Preserves 100% of user's "Nghề Xưa Nét Mới" S'tiêng illustration cleanly
    ========================================================================== */
 .hero-v1 {
   position: relative;
@@ -714,8 +714,8 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(40, 12, 14, 0.2) 0%, rgba(158, 27, 36, 0.74) 100%);
-  transition: opacity 0.35s ease;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.42) 100%);
+  transition: background 0.35s ease;
 }
 
 .mosaic-tile:hover img {
@@ -723,7 +723,7 @@ button {
 }
 
 .mosaic-tile:hover::after {
-  background: linear-gradient(180deg, rgba(80, 12, 18, 0.35) 0%, rgba(158, 27, 36, 0.86) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.56) 100%);
 }
 
 .mosaic-tile-label {
@@ -732,7 +732,7 @@ button {
   font-size: clamp(1.55rem, 2.5vw, 2.15rem);
   color: #fff;
   letter-spacing: 0.03em;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.6);
   padding: 0 20px;
   transition: transform 0.35s var(--ease);
 }
@@ -1016,7 +1016,7 @@ button {
   place-items: center;
   text-align: center;
   overflow: hidden;
-  background: #3B231E;
+  background: #1F1F1F;
 }
 
 .villages-collage-bg {
@@ -1030,13 +1030,13 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.55) saturate(0.95);
+  filter: brightness(0.68);
 }
 
 .villages-collage-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(46, 18, 18, 0.35) 0%, rgba(239, 229, 211, 0.45) 68%, var(--sand) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.26) 0%, rgba(245, 232, 216, 0.42) 72%, var(--sand) 100%);
 }
 
 .villages-collage-title {
@@ -1129,7 +1129,7 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 38%, rgba(28, 10, 10, 0.84) 100%);
+  background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.62) 100%);
 }
 
 .village-card-img-title {
@@ -1957,7 +1957,7 @@ button {
   position: absolute;
   inset: auto 0 0 0;
   padding: 24px 14px 12px;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 6, 6, 0.82) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.64) 100%);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 500;

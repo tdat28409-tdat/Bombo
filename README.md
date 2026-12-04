@@ -1,6 +1,6 @@
-# Nghề Xưa Nét Mới — Di Sản Dân Tộc X'tiêng Sóc Bom Bo
+# Nghề Xưa Nét Mới — Di Sản Dân Tộc S'tiêng Sóc Bom Bo
 
-Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc X'tiêng tại Sóc Bom Bo, Đồng Nai: Nghề dệt thổ cẩm khung cửi lưng, Nghề đan gùi lồ ô tươi, Nhà dài trệt sát mặt đất (không chân sàn), Giã gạo chày tay, Rượu cần Đ'rắp S'lung, Cồng chiêng X'tiêng và mô hình 3D tương tác (Three.js).
+Trang web tĩnh (Static SPA) giới thiệu di sản văn hóa dân tộc S'tiêng tại Sóc Bom Bo, Đồng Nai: Nghề dệt thổ cẩm khung cửi lưng, Nghề đan gùi lồ ô tươi, Nhà dài trệt sát mặt đất (không chân sàn), Giã gạo chày tay, Rượu cần Đ'rắp S'lung, Cồng chiêng S'tiêng và mô hình 3D tương tác (Three.js).
 
 ## Cấu trúc thư mục
 

@@ -1,7 +1,7 @@
 /* ==========================================================================
    WEB AUDIO ENGINE — ÂM VANG SÓC BOM BO
    Synthesizes:
-   1. Bộ 6 Chiêng Bằng X'tiêng (metallic bronze inharmonic partials + shimmer)
+   1. Bộ 6 Chiêng Bằng S'tiêng (metallic bronze inharmonic partials + shimmer)
    2. Nhịp chày giã gạo "cắc cùm cum" (wood-on-rim & hollow hardwood mortar)
    Zero external audio files needed — instant playback on click.
    ========================================================================== */
@@ -27,7 +27,7 @@
     activeTimers = [];
   }
 
-  // 6 graduated flat bronze gongs of X'tiêng (Chiêng Mẹ -> Chiêng Út)
+  // 6 graduated flat bronze gongs of S'tiêng (Chiêng Mẹ -> Chiêng Út)
   const GONG_SCALE = [
     { name: 'Chiêng Mẹ', note: 'Mi trầm', freq: 164.81, size: 68 },
     { name: 'Chiêng Cha', note: 'Sol trầm', freq: 196.0, size: 62 },
